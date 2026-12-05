@@ -35,7 +35,6 @@
   --thumb-bg: var(--card-bg);
   --footer-bg: #fffdf7;
   --footer-text: #333;
-  --video-bg: #000;
   --audio-bg: #eef4fb;
 }
 
@@ -61,8 +60,7 @@
     --meta: #9ec0d8;
     --footer-bg: #08325c;
     --footer-text: #d5ecf8;
-    --video-bg: #000;
-    --audio-bg: #093563;
+      --audio-bg: #093563;
   }
 }
 
@@ -411,22 +409,6 @@ h1, h2, h3, h4 {
 .continue-reading a:hover,
 .continue-reading a:focus {
   color: var(--link);
-}
-
-.video {
-  position: relative;
-  width: 100%;
-  height: calc(20 * var(--grid-size));
-  margin: 0 0 var(--space-2);
-  background: var(--video-bg);
-}
-
-.video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
 }
 
 .audio-player {

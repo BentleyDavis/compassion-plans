@@ -112,20 +112,12 @@ function episodeUrl(site, slug) {
   return `${base}${episodePath(slug)}`;
 }
 
-function youtubeWatchUrl(id) {
-  return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
-}
-
 function isListed(ep) {
-  return ep.listed === true && Boolean(ep.youtube_id || ep.audio_url);
+  return ep.listed === true && Boolean(ep.audio_url);
 }
 
 function episodeImageSrc(ep) {
-  if (ep.image) return ep.image;
-  if (ep.youtube_id) {
-    return `https://i.ytimg.com/vi/${encodeURIComponent(ep.youtube_id)}/hqdefault.jpg`;
-  }
-  return null;
+  return ep.image || null;
 }
 
 function episodeImageBlock(ep, { linked = false } = {}) {
@@ -298,19 +290,6 @@ ${intro}${items}
   });
 }
 
-function videoBlock(ep) {
-  const embedId = encodeURIComponent(ep.youtube_id);
-  return `        <div class="video">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${embedId}"
-            title="${esc(ep.title)}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-        </div>`;
-}
-
 function formatDuration(seconds) {
   const s = Math.max(0, Math.round(Number(seconds) || 0));
   const h = Math.floor(s / 3600);
@@ -344,7 +323,6 @@ function unavailableBlock() {
 function episodePage(site, ep, prev, next) {
   const mediaParts = [];
   if (ep.audio_url) mediaParts.push(audioBlock(ep));
-  if (ep.youtube_id) mediaParts.push(videoBlock(ep));
   if (mediaParts.length === 0) mediaParts.push(unavailableBlock());
   const media = mediaParts.join("\n");
   const date = formatDate(ep.pubDate);
@@ -528,7 +506,6 @@ function styles() {
   --thumb-bg: var(--card-bg);
   --footer-bg: #fffdf7;
   --footer-text: #333;
-  --video-bg: #000;
   --audio-bg: #eef4fb;
 }
 
@@ -554,8 +531,7 @@ function styles() {
     --meta: #9ec0d8;
     --footer-bg: #08325c;
     --footer-text: #d5ecf8;
-    --video-bg: #000;
-    --audio-bg: #093563;
+      --audio-bg: #093563;
   }
 }
 
@@ -906,22 +882,6 @@ h1, h2, h3, h4 {
   color: var(--link);
 }
 
-.video {
-  position: relative;
-  width: 100%;
-  height: calc(20 * var(--grid-size));
-  margin: 0 0 var(--space-2);
-  background: var(--video-bg);
-}
-
-.video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
 .audio-player {
   margin: 0 0 var(--space-2);
   padding: var(--space);
@@ -1209,7 +1169,6 @@ function main() {
   if (!site || !site.name || !site.url || !site.description) {
     throw new Error("episodes.json site must include name, url, and description");
   }
-  const ids = new Set();
   const slugs = new Set();
   const postIds = new Set();
   const guids = new Set();
@@ -1229,11 +1188,8 @@ function main() {
         throw new Error(`Episode ${ep.code} image is missing: ${imageFile}`);
       }
     }
-    if (ep.youtube_id) {
-      if (ids.has(ep.youtube_id)) throw new Error(`Duplicate youtube_id ${ep.youtube_id}`);
-      ids.add(ep.youtube_id);
-    } else if (!ep.description) {
-      throw new Error(`Episode ${ep.code} has no youtube_id and no description`);
+    if (!ep.audio_url && !ep.description) {
+      throw new Error(`Episode ${ep.code} has no audio and no description`);
     }
     for (const url of collectLinkUrls(ep)) {
       if (!url.startsWith("https://")) {
