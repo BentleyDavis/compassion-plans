@@ -1,165 +1,334 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title>Compassion Plans</title>
     <link>https://compassionplans.com/</link>
     <description>inspiration and tactics to save the world</description>
+    <language>en-US</language>
+    <lastBuildDate>Thu, 30 Oct 2014 06:00:48 +0000</lastBuildDate>
     <atom:link href="https://compassionplans.com/feed/podcast/" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://compassionplans.com/images/cover.jpg</url>
+      <title>Compassion Plans</title>
+      <link>https://compassionplans.com/</link>
+    </image>
+    <itunes:author>Bentley Davis</itunes:author>
+    <itunes:subtitle>A weekly interview helping you save the world</itunes:subtitle>
+    <itunes:summary>Each week we provide an actionable and inspirational conversation with a compassionate person making the world a better place for many people.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>Bentley Davis</itunes:name>
+      <itunes:email>compassionplans@eexpression.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://compassionplans.com/images/cover.jpg"/>
+    <itunes:category text="Business">
+      <itunes:category text="Non-Profit"/>
+    </itunes:category>
+    <itunes:category text="Society &amp; Culture"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>What is your Generosity Philosophy with Kim Trumbo</title>
+      <link>https://compassionplans.com/blog/generosity-philosophy-kim-trumbo/</link>
+      <guid isPermaLink="false">http://compassionplans.com/?p=3801</guid>
+      <pubDate>Thu, 30 Oct 2014 06:00:48 +0000</pubDate>
+      <description>Kim Trumbo is the host of the Generosity Philosophy podcast. It is her life mission to share stories of generosity to inspire people to get involved to help others!</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0019.mp3" length="26719789" type="audio/mpeg"/>
+      <itunes:title>What is your Generosity Philosophy with Kim Trumbo</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Kim Trumbo is the host of the Generosity Philosophy podcast. It is her life mission to share stories of generosity to inspire people to get involved to help others!</itunes:summary>
+      <itunes:duration>27:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>19</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Improv Builds Compassion with Gary Ware of Breakthrough Cocktail</title>
-      <link>https://www.youtube.com/watch?v=c878gXywhME</link>
+      <link>https://compassionplans.com/blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=3751</guid>
       <pubDate>Thu, 23 Oct 2014 06:00:59 +0000</pubDate>
-      <description>Find out how improv can increase your ability for compassion and help you live a more fulfilled life. Gary Ware empowers professionals to achieve their goals, and live a happy fulfilled life. Part of that skill comes from his passion for improvisation.
-
-Episode page: https://compassionplans.com/blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/</description>
+      <description>Find out how improv can increase your ability for compassion and help you live a more fulfilled life. Gary Ware empowers professionals to achieve their goals, and live a happy fulfilled life. Part of that skill comes from his passion for improvisation.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0018.mp3" length="40172917" type="audio/mpeg"/>
+      <itunes:title>Improv Builds Compassion with Gary Ware of Breakthrough Cocktail</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Find out how improv can increase your ability for compassion and help you live a more fulfilled life. Gary Ware empowers professionals to achieve their goals, and live a happy fulfilled life. Part of that skill comes from his passion for improvisation.</itunes:summary>
+      <itunes:duration>41:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>18</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Collaboration Saves the Day with Lucas Cioffi of QiqoChat</title>
-      <link>https://www.youtube.com/watch?v=qLE-fShsol8</link>
+      <link>https://compassionplans.com/blog/collaboration-saves-day-lucas-cioffi-qiqochat/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=3671</guid>
       <pubDate>Thu, 16 Oct 2014 06:00:04 +0000</pubDate>
-      <description>Lucas Cioffi is the founder of QiqoChat. He is an Iraq War veteran turned software developer. While serving for three years on the board of a national non-profit with 1700 members, he saw the potential for new tools to make sharing knowledge more fun &amp; efficient.
-
-Episode page: https://compassionplans.com/blog/collaboration-saves-day-lucas-cioffi-qiqochat/</description>
+      <description>Lucas Cioffi is the founder of QiqoChat. He is an Iraq War veteran turned software developer. While serving for three years on the board of a national non-profit with 1700 members, he saw the potential for new tools to make sharing knowledge more fun &amp; efficient.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0017.mp3" length="38322194" type="audio/mpeg"/>
+      <itunes:title>Collaboration Saves the Day with Lucas Cioffi of QiqoChat</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Lucas Cioffi is the founder of QiqoChat. He is an Iraq War veteran turned software developer. While serving for three years on the board of a national non-profit with 1700 members, he saw the potential for new tools to make sharing knowledge more fun &amp; efficient.</itunes:summary>
+      <itunes:duration>39:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>17</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Inspiring the World with Robert Neely from InspireMore</title>
-      <link>https://www.youtube.com/watch?v=-2ZIty1fe5U</link>
+      <link>https://compassionplans.com/blog/inspiring-world-robert-neely-inspiremore/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=3601</guid>
       <pubDate>Thu, 09 Oct 2014 06:00:39 +0000</pubDate>
       <description>The passion and purpose of InspireMore is to inspire people to live a more vibrant, fulfilled life than ever before.
 
-Robert tells us the journey of finding a way to inspire people to live fulfilled lives and give us some strategies and tools to do the same.
+Robert tells us the journey of finding a way to inspire people to live fulfilled lives and give us some strategies and tools to do the same.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0016.mp3" length="36862571" type="audio/mpeg"/>
+      <itunes:title>Inspiring the World with Robert Neely from InspireMore</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>The passion and purpose of InspireMore is to inspire people to live a more vibrant, fulfilled life than ever before.
 
-Episode page: https://compassionplans.com/blog/inspiring-world-robert-neely-inspiremore/</description>
+Robert tells us the journey of finding a way to inspire people to live fulfilled lives and give us some strategies and tools to do the same.</itunes:summary>
+      <itunes:duration>38:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>16</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>How to Disrupt Compassionately with Evo Terra</title>
-      <link>https://www.youtube.com/watch?v=qmXJBeGMBZo</link>
+      <link>https://compassionplans.com/blog/how-to-disrupt-compassionately-evo-terra-bigbounce/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=3451</guid>
       <pubDate>Thu, 25 Sep 2014 06:00:08 +0000</pubDate>
-      <description>Evo Terra is the Chief Disruption Officer at Big Bounce. He tells us how to know if we are disruptive and walk us analyzes 3 examples of compassionate businesses and how they can be increase their impact.
-
-Episode page: https://compassionplans.com/blog/how-to-disrupt-compassionately-evo-terra-bigbounce/</description>
+      <description>Evo Terra is the Chief Disruption Officer at Big Bounce. He tells us how to know if we are disruptive and walk us analyzes 3 examples of compassionate businesses and how they can be increase their impact.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0014.mp3" length="45282687" type="audio/mpeg"/>
+      <itunes:title>How to Disrupt Compassionately with Evo Terra</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Evo Terra is the Chief Disruption Officer at Big Bounce. He tells us how to know if we are disruptive and walk us analyzes 3 examples of compassionate businesses and how they can be increase their impact.</itunes:summary>
+      <itunes:duration>47:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>14</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Saving our Future through Education with Shawn Scott from Schoolboard</title>
-      <link>https://www.youtube.com/watch?v=Auq-VKoimEE</link>
+      <link>https://compassionplans.com/blog/saving-future-education-shawn-scott-schoolboard/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=3151</guid>
       <pubDate>Thu, 18 Sep 2014 06:00:47 +0000</pubDate>
-      <description>Shawn Scott decided to donate his time to help some local kids learn to code. He also is starting a business to unite parents, teachers and students for success. Find out how Shawn finds the time and inspiration to save our future by investing in education.
-
-Episode page: https://compassionplans.com/blog/saving-future-education-shawn-scott-schoolboard/</description>
+      <description>Shawn Scott decided to donate his time to help some local kids learn to code. He also is starting a business to unite parents, teachers and students for success. Find out how Shawn finds the time and inspiration to save our future by investing in education.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0013.mp3" length="40791519" type="audio/mpeg"/>
+      <itunes:title>Saving our Future through Education with Shawn Scott from Schoolboard</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Shawn Scott decided to donate his time to help some local kids learn to code. He also is starting a business to unite parents, teachers and students for success. Find out how Shawn finds the time and inspiration to save our future by investing in education.</itunes:summary>
+      <itunes:duration>42:27</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>13</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Easing Childrens Pain with David Rose from ToGiveASmile</title>
-      <link>https://www.youtube.com/watch?v=QGy2tW8OioE</link>
+      <link>https://compassionplans.com/blog/easing-childrens-pain-david-rose-togiveasmile/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2921</guid>
       <pubDate>Thu, 11 Sep 2014 06:00:16 +0000</pubDate>
-      <description>In 2003 David Rose was involved in a near fatal hit-and-run car accident. Over the next few years he was in and out of hospitals, endured multiple surgeries and countless doctor visits. Instead of succumbing to despair he decided to bring hope and encouragement to children &amp; their families especially when they need medical care. He formed To Give a Smile, a non profit to assist families in the US hospitals and to provide medical opportunities internationally.
-
-Episode page: https://compassionplans.com/blog/easing-childrens-pain-david-rose-togiveasmile/</description>
+      <description>In 2003 David Rose was involved in a near fatal hit-and-run car accident. Over the next few years he was in and out of hospitals, endured multiple surgeries and countless doctor visits. Instead of succumbing to despair he decided to bring hope and encouragement to children &amp; their families especially when they need medical care. He formed To Give a Smile, a non profit to assist families in the US hospitals and to provide medical opportunities internationally.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0012.mp3" length="37672348" type="audio/mpeg"/>
+      <itunes:title>Easing Childrens Pain with David Rose from ToGiveASmile</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>In 2003 David Rose was involved in a near fatal hit-and-run car accident. Over the next few years he was in and out of hospitals, endured multiple surgeries and countless doctor visits. Instead of succumbing to despair he decided to bring hope and encouragement to children &amp; their families especially when they need medical care. He formed To Give a Smile, a non profit to assist families in the US hospitals and to provide medical opportunities internationally.</itunes:summary>
+      <itunes:duration>26:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>12</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Empowering Citizens with Tom and Felipe from Poplus</title>
-      <link>https://www.youtube.com/watch?v=wlUwDGVddq0</link>
+      <link>https://compassionplans.com/blog/empowering-citizens-tom-felipe-poplus/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2731</guid>
       <pubDate>Thu, 04 Sep 2014 06:00:23 +0000</pubDate>
       <description>Organisations all over the world are holding governments accountable, challenging corruption, and demanding the right to transparency, and they are using digital technologies to do so.
-Why should every organisation have to write their software from scratch? By sharing code, we can make things quicker and easier, freeing up time for the important things.
-
-Episode page: https://compassionplans.com/blog/empowering-citizens-tom-felipe-poplus/</description>
+Why should every organisation have to write their software from scratch? By sharing code, we can make things quicker and easier, freeing up time for the important things.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0011.mp3" length="54420201" type="audio/mpeg"/>
+      <itunes:title>Empowering Citizens with Tom and Felipe from Poplus</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Organisations all over the world are holding governments accountable, challenging corruption, and demanding the right to transparency, and they are using digital technologies to do so.
+Why should every organisation have to write their software from scratch? By sharing code, we can make things quicker and easier, freeing up time for the important things.</itunes:summary>
+      <itunes:duration>37:50</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>11</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Saving the Third World with Gavin and Nicole Welch</title>
-      <link>https://www.youtube.com/watch?v=MTNHbRPYFdY</link>
+      <link>https://compassionplans.com/blog/saving-third-world-gavin-nicole-welch/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2671</guid>
       <pubDate>Thu, 28 Aug 2014 06:00:24 +0000</pubDate>
-      <description>Gavin and Nicole Welch started a non-profit and lived in Honduras for four years including helping young men out of gangs. Find out how they got started and survived helping others.
-
-Episode page: https://compassionplans.com/blog/saving-third-world-gavin-nicole-welch/</description>
+      <description>Gavin and Nicole Welch started a non-profit and lived in Honduras for four years including helping young men out of gangs. Find out how they got started and survived helping others.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0010.mp3" length="50870315" type="audio/mpeg"/>
+      <itunes:title>Saving the Third World with Gavin and Nicole Welch</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Gavin and Nicole Welch started a non-profit and lived in Honduras for four years including helping young men out of gangs. Find out how they got started and survived helping others.</itunes:summary>
+      <itunes:duration>38:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>9: Suicidal Thoughts with Timothy Lawson of One2ManyProject</title>
-      <link>https://www.youtube.com/watch?v=aEtKQCmevos</link>
+      <link>https://compassionplans.com/blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2441</guid>
       <pubDate>Thu, 21 Aug 2014 06:00:23 +0000</pubDate>
-      <description>Tim Lawson was inspired to start the 1, 2, Many Project after seeing media coverage of the epidemic of veteran suicide concentrate on the statistics rather than the human beings caught inside the crisis. As a veteran and a survivor of suicidal behavior, Tim wanted to change the conversation to engage the broader community in proactive solutions. The overarching conclusion from his interviews with survivors, friends and family who have lost loved ones to suicide, and medical professionals is that through empathy, mentorship, and repurposing, we can help each other.
-
-Episode page: https://compassionplans.com/blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/</description>
+      <description>Tim Lawson was inspired to start the 1, 2, Many Project after seeing media coverage of the epidemic of veteran suicide concentrate on the statistics rather than the human beings caught inside the crisis. As a veteran and a survivor of suicidal behavior, Tim wanted to change the conversation to engage the broader community in proactive solutions. The overarching conclusion from his interviews with survivors, friends and family who have lost loved ones to suicide, and medical professionals is that through empathy, mentorship, and repurposing, we can help each other.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0009.mp3" length="67399680" type="audio/mpeg"/>
+      <itunes:title>9: Suicidal Thoughts with Timothy Lawson of One2ManyProject</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Tim Lawson was inspired to start the 1, 2, Many Project after seeing media coverage of the epidemic of veteran suicide concentrate on the statistics rather than the human beings caught inside the crisis. As a veteran and a survivor of suicidal behavior, Tim wanted to change the conversation to engage the broader community in proactive solutions. The overarching conclusion from his interviews with survivors, friends and family who have lost loved ones to suicide, and medical professionals is that through empathy, mentorship, and repurposing, we can help each other.</itunes:summary>
+      <itunes:duration>47:50</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>9</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>8: Easing Difficult Pregnancies with Rachel Dewell of Hyper G Pregnancy</title>
-      <link>https://www.youtube.com/watch?v=Vj5qPkDFp0E</link>
+      <link>https://compassionplans.com/blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2341</guid>
       <pubDate>Thu, 14 Aug 2014 06:00:02 +0000</pubDate>
-      <description>Rachel Dewell is helping women with Hyperemesis Gravidarum which is severe nausea and vomiting during pregnancy. Hear her story and how she helps others.
-
-Episode page: https://compassionplans.com/blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/</description>
+      <description>Rachel Dewell is helping women with Hyperemesis Gravidarum which is severe nausea and vomiting during pregnancy. Hear her story and how she helps others.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0008.mp3" length="38353742" type="audio/mpeg"/>
+      <itunes:title>8: Easing Difficult Pregnancies with Rachel Dewell of Hyper G Pregnancy</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Rachel Dewell is helping women with Hyperemesis Gravidarum which is severe nausea and vomiting during pregnancy. Hear her story and how she helps others.</itunes:summary>
+      <itunes:duration>26:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>8</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>7: Battling Misinformation with Shane Greenup of rbutr</title>
-      <link>https://www.youtube.com/watch?v=n0aWrozDsAY</link>
+      <link>https://compassionplans.com/blog/battling-misinformation-shane-greenup-rbutr/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=2141</guid>
       <pubDate>Thu, 07 Aug 2014 06:00:08 +0000</pubDate>
-      <description>Shane is saving the world with over 20,000 people using his tool to combat misinformation on the internet. Rbutr.com will tell you if the website you are on has been rebutted by another web page so you can get the whole context.
-
-Episode page: https://compassionplans.com/blog/battling-misinformation-shane-greenup-rbutr/</description>
+      <description>Shane is saving the world with over 20,000 people using his tool to combat misinformation on the internet. Rbutr.com will tell you if the website you are on has been rebutted by another web page so you can get the whole context.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0007.mp3" length="67430474" type="audio/mpeg"/>
+      <itunes:title>7: Battling Misinformation with Shane Greenup of rbutr</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Shane is saving the world with over 20,000 people using his tool to combat misinformation on the internet. Rbutr.com will tell you if the website you are on has been rebutted by another web page so you can get the whole context.</itunes:summary>
+      <itunes:duration>46:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>7</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>6: Forgiving Bullies with Melissa Wilson of TheGrassGetsGreener.com</title>
-      <link>https://www.youtube.com/watch?v=Zu-bUdQNAmQ</link>
+      <link>https://compassionplans.com/blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=1901</guid>
       <pubDate>Thu, 31 Jul 2014 11:00:53 +0000</pubDate>
-      <description>Melissa takes us through being bullied for two years and how she worked through the aftermath. This inspired her to start a blog helping others recover from bullying.
-
-Episode page: https://compassionplans.com/blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/</description>
+      <description>Melissa takes us through being bullied for two years and how she worked through the aftermath. This inspired her to start a blog helping others recover from bullying.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0006.mp3" length="34362567" type="audio/mpeg"/>
+      <itunes:title>6: Forgiving Bullies with Melissa Wilson of TheGrassGetsGreener.com</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Melissa takes us through being bullied for two years and how she worked through the aftermath. This inspired her to start a blog helping others recover from bullying.</itunes:summary>
+      <itunes:duration>23:55</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Quickie: Unromantic Love – Esther Day August 3rd TFIOS</title>
+      <link>https://compassionplans.com/blog/unromantic-love-esther-day-august-3rd-tfios/</link>
+      <guid isPermaLink="false">http://compassionplans.com/?p=2011</guid>
+      <pubDate>Tue, 29 Jul 2014 15:02:25 +0000</pubDate>
+      <description>Esther day is August 3rd and is a celebration of love, specifically non-romantic love. To celebrate Esther day your don'y buy anything or send a manufactured card. You celebrate Esther day by saying &quot;I love you &quot; to someone you don't usually say it to. like a relative or friend.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/Q0002.mp3" length="3328072" type="audio/mpeg"/>
+      <itunes:title>Quickie: Unromantic Love – Esther Day August 3rd TFIOS</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Esther day is August 3rd and is a celebration of love, specifically non-romantic love. To celebrate Esther day your don'y buy anything or send a manufactured card. You celebrate Esther day by saying &quot;I love you &quot; to someone you don't usually say it to. like a relative or friend.</itunes:summary>
+      <itunes:duration>2:17</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>bonus</itunes:episodeType>
     </item>
     <item>
       <title>5: Marketing is Compassion with Tad Hargrave of MarketingForHippies.com</title>
-      <link>https://www.youtube.com/watch?v=_UJW3TwxL2I</link>
+      <link>https://compassionplans.com/blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=1191</guid>
       <pubDate>Thu, 24 Jul 2014 09:00:50 +0000</pubDate>
-      <description>Tad discuss why marketing is harder for socially responsible businesses and how to get people excited about what you are doing with a good conscience.
-
-Episode page: https://compassionplans.com/blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/</description>
+      <description>Tad discuss why marketing is harder for socially responsible businesses and how to get people excited about what you are doing with a good conscience.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0005.mp3" length="49532914" type="audio/mpeg"/>
+      <itunes:title>5: Marketing is Compassion with Tad Hargrave of MarketingForHippies.com</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Tad discuss why marketing is harder for socially responsible businesses and how to get people excited about what you are doing with a good conscience.</itunes:summary>
+      <itunes:duration>37:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Quickie: Compassion Moves to Vegas – Rachel Rofé</title>
+      <link>https://compassionplans.com/blog/quickie-compassion-moves-vegas-rachel-rofe/</link>
+      <guid isPermaLink="false">http://compassionplans.com/?p=1821</guid>
+      <pubDate>Sun, 20 Jul 2014 16:00:47 +0000</pubDate>
+      <description>Rachel Rofé was moving to Vegas and saw several homeless people suffering in the Vegas heat. Did she decide to not move to Vegas or did she find a way to help?</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/Q0001.mp3" length="2703080" type="audio/mpeg"/>
+      <itunes:title>Quickie: Compassion Moves to Vegas – Rachel Rofé</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Rachel Rofé was moving to Vegas and saw several homeless people suffering in the Vegas heat. Did she decide to not move to Vegas or did she find a way to help?</itunes:summary>
+      <itunes:duration>1:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>bonus</itunes:episodeType>
     </item>
     <item>
       <title>4: Peace in the Middle East and on your Street with Steven Rubenstein of Agreedis.org</title>
-      <link>https://www.youtube.com/watch?v=cS8EEdd3yrY</link>
+      <link>https://compassionplans.com/blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=1161</guid>
       <pubDate>Thu, 17 Jul 2014 09:00:11 +0000</pubDate>
-      <description>Steven set out to solve complex issues like the Middle East peace crisis. He built a website Agreedis.org that allows people of different groups to come together and sort through complex issues and discover that they are not so different after all. Find out how he did it.
-
-Episode page: https://compassionplans.com/blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/</description>
+      <description>Steven set out to solve complex issues like the Middle East peace crisis. He built a website Agreedis.org that allows people of different groups to come together and sort through complex issues and discover that they are not so different after all. Find out how he did it.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0004.mp3" length="21294699" type="audio/mpeg"/>
+      <itunes:title>4: Peace in the Middle East and on your Street with Steven Rubenstein of Agreedis.org</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Steven set out to solve complex issues like the Middle East peace crisis. He built a website Agreedis.org that allows people of different groups to come together and sort through complex issues and discover that they are not so different after all. Find out how he did it.</itunes:summary>
+      <itunes:duration>14:46</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>3: Empowering Other People with Ellory Wells</title>
-      <link>https://www.youtube.com/watch?v=d6Nh7m8eMhY</link>
+      <link>https://compassionplans.com/blog/3-empowering-other-people-ellory-wells/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=861</guid>
       <pubDate>Thu, 10 Jul 2014 09:00:24 +0000</pubDate>
-      <description>Ellory Wells empowers an equips people to step out and follow their passion.
-
-Episode page: https://compassionplans.com/blog/3-empowering-other-people-ellory-wells/</description>
+      <description>Ellory Wells empowers an equips people to step out and follow their passion.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0003.mp3" length="33906529" type="audio/mpeg"/>
+      <itunes:title>3: Empowering Other People with Ellory Wells</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>Ellory Wells empowers an equips people to step out and follow their passion.</itunes:summary>
+      <itunes:duration>23:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>2: Running Over The Debt Monster with James Kinson of CashCarConvert.com</title>
-      <link>https://www.youtube.com/watch?v=eB9fRcQjA_g</link>
+      <link>https://compassionplans.com/blog/running-over-the-debt-monster-james-kinson-cashcarconvert/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=551</guid>
       <pubDate>Thu, 03 Jul 2014 09:00:23 +0000</pubDate>
-      <description>How much better could you focus on making the world a better place if you didn't have a car payment holding you back financially?
-
-Episode page: https://compassionplans.com/blog/running-over-the-debt-monster-james-kinson-cashcarconvert/</description>
+      <description>How much better could you focus on making the world a better place if you didn't have a car payment holding you back financially?</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0002.mp3" length="32877341" type="audio/mpeg"/>
+      <itunes:title>2: Running Over The Debt Monster with James Kinson of CashCarConvert.com</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>How much better could you focus on making the world a better place if you didn't have a car payment holding you back financially?</itunes:summary>
+      <itunes:duration>22:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>1: Why Compassion Plans with Bentley Davis</title>
-      <link>https://www.youtube.com/watch?v=8OKLvlf37lQ</link>
+      <link>https://compassionplans.com/blog/1-why-compassion-plans-with-bentley-davis/</link>
       <guid isPermaLink="false">http://compassionplans.com/?p=1371</guid>
       <pubDate>Fri, 27 Jun 2014 11:00:50 +0000</pubDate>
-      <description>In the first episode I will share with you the reason for the show and the questions I will ask the future guests and I will answer them just to be fair.
-
-Episode page: https://compassionplans.com/blog/1-why-compassion-plans-with-bentley-davis/</description>
+      <description>In the first episode I will share with you the reason for the show and the questions I will ask the future guests and I will answer them just to be fair.</description>
+      <enclosure url="https://audio.compassionplans.com/episodes/CP0001.mp3" length="14211893" type="audio/mpeg"/>
+      <itunes:title>1: Why Compassion Plans with Bentley Davis</itunes:title>
+      <itunes:author>Bentley Davis</itunes:author>
+      <itunes:summary>In the first episode I will share with you the reason for the show and the questions I will ask the future guests and I will answer them just to be fair.</itunes:summary>
+      <itunes:duration>9:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
   </channel>
 </rss>

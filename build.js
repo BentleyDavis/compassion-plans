@@ -119,7 +119,7 @@ function youtubeWatchUrl(id) {
 }
 
 function isListed(ep) {
-  return ep.listed === true && Boolean(ep.youtube_id);
+  return ep.listed === true && Boolean(ep.youtube_id || ep.audio_url);
 }
 
 function episodeImageSrc(ep) {
@@ -163,6 +163,7 @@ function layout({ title, body, extraHead = "", current = "" }) {
   <title>${esc(title)}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400italic,700,900,900italic%7CPT+Serif:400,700,400italic,700italic">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Compassion Plans" href="/feed/podcast/">
 ${extraHead}</head>
 <body>
   <header id="masthead" class="site-header" role="banner">
@@ -185,7 +186,7 @@ ${extraHead}</head>
   </header>
 ${body}
   <footer class="site-footer">
-    <p><a href="/">Compassion Plans</a> · <a href="/about/">About</a></p>
+    <p><a href="/">Compassion Plans</a> · <a href="/about/">About</a> · <a href="/feed/podcast/">Podcast feed (RSS)</a></p>
   </footer>
 </body>
 </html>
@@ -225,8 +226,7 @@ ${excerpt}        <p class="continue-reading"><a href="${esc(episodePath(ep.slug
     </article>`;
     })
     .join("\n");
-  const feedHref = site.feed_path || "/feed/podcast/";
-  const extraHead = `  <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${esc(feedHref)}">\n`;
+  const extraHead = "";
   const intro = site.intro
     ? `    <div class="intro-box">
       <h1 class="page-title">${esc(site.name)}</h1>
@@ -258,12 +258,42 @@ function videoBlock(ep) {
         </div>`;
 }
 
+function formatDuration(seconds) {
+  const s = Math.max(0, Math.round(Number(seconds) || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`;
+}
+
+function formatMegabytes(bytes) {
+  return `${(Number(bytes) / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function audioBlock(ep) {
+  const meta = [];
+  if (ep.duration_seconds) meta.push(formatDuration(ep.duration_seconds));
+  if (ep.audio_bytes) meta.push(formatMegabytes(ep.audio_bytes));
+  const info = meta.length ? ` <span class="audio-info">(${esc(meta.join(" · "))})</span>` : "";
+  return `        <div class="audio-player">
+          <audio controls preload="none" src="${esc(ep.audio_url)}">
+            Your browser can’t play this audio. <a href="${esc(ep.audio_url)}">Download the MP3</a>.
+          </audio>
+          <p class="audio-download"><a href="${esc(ep.audio_url)}" download>Download MP3</a>${info}</p>
+        </div>`;
+}
+
 function unavailableBlock() {
-  return `        <p class="notice">Not available</p>`;
+  return `        <p class="notice">The audio for this episode has been lost.</p>`;
 }
 
 function episodePage(site, ep, prev, next) {
-  const media = ep.youtube_id ? videoBlock(ep) : unavailableBlock();
+  const mediaParts = [];
+  if (ep.audio_url) mediaParts.push(audioBlock(ep));
+  if (ep.youtube_id) mediaParts.push(videoBlock(ep));
+  if (mediaParts.length === 0) mediaParts.push(unavailableBlock());
+  const media = mediaParts.join("\n");
   const date = formatDate(ep.pubDate);
   const desc = ep.description
     ? `      <div class="entry-content">\n${paragraphs(ep.description)}\n      </div>`
@@ -343,38 +373,69 @@ function notFoundPage(site) {
   });
 }
 
-function itemDescription(site, ep) {
-  const pageUrl = episodeUrl(site, ep.slug);
-  const text = (ep.description || "").trim();
-  const line = `Episode page: ${pageUrl}`;
-  return text ? `${text}\n\n${line}` : line;
+function rfc822(pubDate) {
+  return new Date(pubDate).toUTCString().replace("GMT", "+0000");
 }
 
 function rssFeed(site, episodes) {
   const listed = episodes
-    .filter(isListed)
+    .filter((ep) => isListed(ep) && ep.audio_url)
     .slice()
     .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
-  const selfUrl = `${site.url.replace(/\/$/, "")}${site.feed_path || "/feed/podcast/"}`;
+  const base = site.url.replace(/\/$/, "");
+  const selfUrl = `${base}${site.feed_path || "/feed/podcast/"}`;
+  const cover = `${base}${site.cover}`;
+  const lastBuild = listed.length ? rfc822(listed[0].pubDate) : rfc822(new Date());
   const items = listed
     .map((ep) => {
-      const watch = youtubeWatchUrl(ep.youtube_id);
+      const text = (ep.description || "").trim();
+      const extra = [];
+      if (ep.episode_number) extra.push(`      <itunes:episode>${ep.episode_number}</itunes:episode>`);
+      extra.push(`      <itunes:episodeType>${ep.episode_type === "bonus" ? "bonus" : "full"}</itunes:episodeType>`);
       return `    <item>
       <title>${esc(ep.title)}</title>
-      <link>${esc(watch)}</link>
+      <link>${esc(episodeUrl(site, ep.slug))}</link>
       <guid isPermaLink="false">${esc(ep.guid)}</guid>
       <pubDate>${esc(ep.pubDate)}</pubDate>
-      <description>${esc(itemDescription(site, ep))}</description>
+      <description>${esc(text)}</description>
+      <enclosure url="${esc(ep.audio_url)}" length="${ep.audio_bytes}" type="audio/mpeg"/>
+      <itunes:title>${esc(ep.title)}</itunes:title>
+      <itunes:author>${esc(site.author)}</itunes:author>
+      <itunes:summary>${esc(text)}</itunes:summary>
+      <itunes:duration>${esc(formatDuration(ep.duration_seconds))}</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+${extra.join("\n")}
     </item>`;
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title>${esc(site.name)}</title>
     <link>${esc(site.url)}</link>
     <description>${esc(site.description)}</description>
+    <language>${esc(site.language || "en-US")}</language>
+    <lastBuildDate>${lastBuild}</lastBuildDate>
     <atom:link href="${esc(selfUrl)}" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>${esc(cover)}</url>
+      <title>${esc(site.name)}</title>
+      <link>${esc(site.url)}</link>
+    </image>
+    <itunes:author>${esc(site.author)}</itunes:author>
+    <itunes:subtitle>${esc(site.itunes_subtitle || site.description)}</itunes:subtitle>
+    <itunes:summary>${esc(site.itunes_summary || site.description)}</itunes:summary>
+    <itunes:owner>
+      <itunes:name>${esc(site.author)}</itunes:name>
+      <itunes:email>${esc(site.owner_email)}</itunes:email>
+    </itunes:owner>
+    <itunes:image href="${esc(cover)}"/>
+    <itunes:category text="Business">
+      <itunes:category text="Non-Profit"/>
+    </itunes:category>
+    <itunes:category text="Society &amp; Culture"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
 ${items}
   </channel>
 </rss>
@@ -412,6 +473,7 @@ function styles() {
   --footer-bg: #fffdf7;
   --footer-text: #333;
   --video-bg: #000;
+  --audio-bg: #eef4fb;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -437,6 +499,7 @@ function styles() {
     --footer-bg: #08325c;
     --footer-text: #d5ecf8;
     --video-bg: #000;
+    --audio-bg: #093563;
   }
 }
 
@@ -721,6 +784,30 @@ h1, h2, h3, h4 {
   border: 0;
 }
 
+.audio-player {
+  margin: 0 0 2em;
+  padding: 1.2rem 1.6rem 1rem;
+  border: 1px solid var(--card-border);
+  background: var(--audio-bg);
+  font-family: "Lato", sans-serif;
+}
+
+.audio-player audio {
+  display: block;
+  width: 100%;
+  accent-color: var(--link);
+  color-scheme: light dark;
+}
+
+.audio-download {
+  margin: 0.8rem 0 0;
+  font-size: 1.5rem;
+}
+
+.audio-info {
+  color: var(--meta);
+}
+
 .notice {
   margin: 0 0 1.5em;
   font-family: "Lato", sans-serif;
@@ -946,6 +1033,7 @@ function copyAssets() {
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(path.join(ASSETS, "header.png"), path.join(dest, "header.png"));
   fs.copyFileSync(path.join(ASSETS, "header-dark.png"), path.join(dest, "header-dark.png"));
+  fs.copyFileSync(path.join(ASSETS, "cover.jpg"), path.join(dest, "cover.jpg"));
   const epSrc = path.join(ASSETS, "episodes");
   const epDest = path.join(dest, "episodes");
   fs.mkdirSync(epDest, { recursive: true });
@@ -988,6 +1076,17 @@ function main() {
       ids.add(ep.youtube_id);
     } else if (!ep.description) {
       throw new Error(`Episode ${ep.code} has no youtube_id and no description`);
+    }
+    if (ep.audio_url) {
+      if (!ep.audio_url.startsWith(`${site.audio_host}/episodes/${ep.code}.mp3`)) {
+        throw new Error(`Episode ${ep.code} audio_url does not match ${site.audio_host}/episodes/${ep.code}.mp3`);
+      }
+      if (!Number.isInteger(ep.audio_bytes) || ep.audio_bytes <= 0) {
+        throw new Error(`Episode ${ep.code} needs a positive integer audio_bytes`);
+      }
+      if (!Number.isInteger(ep.duration_seconds) || ep.duration_seconds <= 0) {
+        throw new Error(`Episode ${ep.code} needs a positive integer duration_seconds`);
+      }
     }
     if (isListed(ep) && !ep.description) {
       throw new Error(`Listed episode ${ep.code} is missing a description for the RSS feed`);

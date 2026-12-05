@@ -1,6 +1,8 @@
 # Compassion Plans
 
-A small static site for [compassionplans.com](https://compassionplans.com). Each old episode URL shows the matching YouTube video. Listed episodes also appear in an RSS feed whose item links point at YouTube.
+A small static site for [compassionplans.com](https://compassionplans.com). Each old episode URL shows an audio player (MP3 hosted on Cloudflare R2 at `https://audio.compassionplans.com/episodes/<CODE>.mp3`) and, where one exists, the matching YouTube video. Listed episodes appear in a podcast RSS feed (iTunes namespace) at `/feed/podcast/`, also served at `/feed/`, `/feed` and `/feed.xml`. CP0015 has no audio or video, so it stays unlisted with a short "audio has been lost" note.
+
+Episodes with audio carry `audio_url`, `audio_bytes`, `duration_seconds` (and `episode_number` or `episode_type: "bonus"`) in `episodes.json`. Run `python3 scripts/validate-feed.py` after building to check the feed.
 
 There is no framework. Episode data lives in `episodes.json`, and `build.js` writes HTML into `public/`.
 

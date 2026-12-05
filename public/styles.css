@@ -28,6 +28,7 @@
   --footer-bg: #fffdf7;
   --footer-text: #333;
   --video-bg: #000;
+  --audio-bg: #eef4fb;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -53,6 +54,7 @@
     --footer-bg: #08325c;
     --footer-text: #d5ecf8;
     --video-bg: #000;
+    --audio-bg: #093563;
   }
 }
 
@@ -335,6 +337,30 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.audio-player {
+  margin: 0 0 2em;
+  padding: 1.2rem 1.6rem 1rem;
+  border: 1px solid var(--card-border);
+  background: var(--audio-bg);
+  font-family: "Lato", sans-serif;
+}
+
+.audio-player audio {
+  display: block;
+  width: 100%;
+  accent-color: var(--link);
+  color-scheme: light dark;
+}
+
+.audio-download {
+  margin: 0.8rem 0 0;
+  font-size: 1.5rem;
+}
+
+.audio-info {
+  color: var(--meta);
 }
 
 .notice {
