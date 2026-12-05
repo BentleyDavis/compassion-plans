@@ -3,10 +3,12 @@
 # RSS feed: serve the same document at the old WordPress feed paths.
 /feed/podcast/  /feed.xml  200
 /feed/podcast  /feed.xml  200
+/feed/podcast/index.html  /feed.xml  200
 /feed/  /feed.xml  200
 /feed  /feed.xml  200
+/feed/index.html  /feed.xml  200
 
-# WordPress shortlinks (/?p=<id>) rewrite to the episode page.
+# WordPress shortlinks (/?p=<id>) rewrite to the episode or page.
 # Query params go between the from-path and the to-path in _redirects.
 # force (!) is required because / and /index.html already exist.
 / p=1371  /blog/1-why-compassion-plans-with-bentley-davis/index.html  200!
@@ -51,7 +53,357 @@
 /index.html p=3751  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/index.html  200!
 / p=3801  /blog/generosity-philosophy-kim-trumbo/index.html  200!
 /index.html p=3801  /blog/generosity-philosophy-kim-trumbo/index.html  200!
+/ p=281  /about/index.html  200!
+/index.html p=281  /about/index.html  200!
+/ p=461  /index.html  200!
+/index.html p=461  /index.html  200!
+/ p=611  /about/index.html  200!
+/index.html p=611  /about/index.html  200!
+/ p=761  /index.html  200!
+/index.html p=761  /index.html  200!
+
+# HTTrack hashed index*.html stubs (meta-refresh from ?p=).
+/index90ee.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/index46de.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/index2bd3.html  /blog/3-empowering-other-people-ellory-wells/  301
+/index78e6.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/index7886.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/index111c.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/index688e.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/index8fb7.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/index47f0.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/index0c81.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/indexfb81.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/indexa6de.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/indexa487.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/indexb726.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/indexd4fd.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/index73e1.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/indexace5.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/index176d.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/index7a2b.html  /blog/generosity-philosophy-kim-trumbo/  301
+/index2591.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/index0cca.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/index73fa.html  /about/  301
+/indexfe24.html  /  301
+/indexb702.html  /about/  301
+/index5e02.html  /  301
+/index384b.html  /  301
+
+# Truncated slug folders from the old mirror’s path-length limit.
+/blog/4-peace-in-the-middle-east-and-on-your-street-s  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/*  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/*  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+
+# HTTrack root-style episode filenames (often 404 bodies in the mirror).
+/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/about/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/page/2/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/page/3/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/author/bentley-davis/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/author/bentley-davis/page/2/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/author/bentley-davis/page/3/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/tag/improv/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/tag/quickie/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0001_Why_Compassion_Plans_with_Bentley_Davis.html  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/about/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/page/2/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/page/3/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/author/bentley-davis/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/author/bentley-davis/page/2/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/author/bentley-davis/page/3/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/tag/improv/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/tag/quickie/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/about/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/page/2/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/page/3/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/author/bentley-davis/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/author/bentley-davis/page/2/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/author/bentley-davis/page/3/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/tag/improv/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/tag/quickie/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP_0003_Empowering_Other_People_-_Ellory_Wells.html  /blog/3-empowering-other-people-ellory-wells/  301
+/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/about/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/page/2/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/page/3/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/author/bentley-davis/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/author/bentley-davis/page/2/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/author/bentley-davis/page/3/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/tag/improv/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/tag/quickie/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/about/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/page/2/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/page/3/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/author/bentley-davis/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/author/bentley-davis/page/2/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/author/bentley-davis/page/3/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/tag/improv/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/tag/quickie/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/about/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/page/2/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/page/3/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/author/bentley-davis/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/author/bentley-davis/page/2/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/author/bentley-davis/page/3/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/tag/improv/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/tag/quickie/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/about/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/page/2/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/page/3/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/author/bentley-davis/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/author/bentley-davis/page/2/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/author/bentley-davis/page/3/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/tag/improv/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/tag/quickie/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/about/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/page/2/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/page/3/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/author/bentley-davis/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/author/bentley-davis/page/2/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/author/bentley-davis/page/3/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/tag/improv/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/tag/quickie/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/about/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/page/2/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/page/3/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/author/bentley-davis/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/author/bentley-davis/page/2/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/author/bentley-davis/page/3/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/tag/improv/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/tag/quickie/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/about/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/page/2/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/page/3/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/author/bentley-davis/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/author/bentley-davis/page/2/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/author/bentley-davis/page/3/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/tag/improv/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/tag/quickie/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html  /blog/saving-third-world-gavin-nicole-welch/  301
+/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/about/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/page/2/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/page/3/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/author/bentley-davis/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/author/bentley-davis/page/2/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/author/bentley-davis/page/3/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/tag/improv/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/tag/quickie/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html  /blog/empowering-citizens-tom-felipe-poplus/  301
+/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/about/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/page/2/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/page/3/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/author/bentley-davis/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/author/bentley-davis/page/2/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/author/bentley-davis/page/3/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/tag/improv/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/tag/quickie/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/about/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/page/2/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/page/3/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/author/bentley-davis/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/author/bentley-davis/page/2/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/author/bentley-davis/page/3/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/tag/improv/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/tag/quickie/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/about/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/page/2/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/page/3/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/author/bentley-davis/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/author/bentley-davis/page/2/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/author/bentley-davis/page/3/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/tag/improv/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/tag/quickie/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/about/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/page/2/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/page/3/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/page/2/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/page/3/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/tag/improv/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/tag/quickie/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/about/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/page/2/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/page/3/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/page/2/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/author/bentley-davis/page/3/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/tag/improv/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/tag/quickie/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/about/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/page/2/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/page/3/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/author/bentley-davis/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/author/bentley-davis/page/2/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/author/bentley-davis/page/3/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/tag/improv/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/tag/quickie/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html  /blog/inspiring-world-robert-neely-inspiremore/  301
+/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/about/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/page/2/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/page/3/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/author/bentley-davis/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/author/bentley-davis/page/2/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/author/bentley-davis/page/3/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/tag/improv/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/tag/quickie/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/about/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/page/2/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/page/3/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/author/bentley-davis/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/author/bentley-davis/page/2/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/author/bentley-davis/page/3/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/tag/improv/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/tag/quickie/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/about/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/page/2/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/page/3/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/author/bentley-davis/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/author/bentley-davis/page/2/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/author/bentley-davis/page/3/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/tag/improv/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/tag/quickie/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html  /blog/generosity-philosophy-kim-trumbo/  301
+/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/about/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/page/2/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/page/3/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/author/bentley-davis/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/author/bentley-davis/page/2/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/author/bentley-davis/page/3/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/tag/improv/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/tag/quickie/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/about/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/page/2/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/page/3/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/author/bentley-davis/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/author/bentley-davis/page/2/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/author/bentley-davis/page/3/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/tag/improv/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/tag/quickie/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-s/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-wor/Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+
+# Share, feed, and other leftovers under each real episode URL.
+/blog/1-why-compassion-plans-with-bentley-davis/*  /blog/1-why-compassion-plans-with-bentley-davis/  301
+/blog/running-over-the-debt-monster-james-kinson-cashcarconvert/*  /blog/running-over-the-debt-monster-james-kinson-cashcarconvert/  301
+/blog/3-empowering-other-people-ellory-wells/*  /blog/3-empowering-other-people-ellory-wells/  301
+/blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/*  /blog/4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org/  301
+/blog/quickie-compassion-moves-vegas-rachel-rofe/*  /blog/quickie-compassion-moves-vegas-rachel-rofe/  301
+/blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/*  /blog/5-marketing-is-compassion-tad-hargrave-marketingforhippies-com/  301
+/blog/unromantic-love-esther-day-august-3rd-tfios/*  /blog/unromantic-love-esther-day-august-3rd-tfios/  301
+/blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/*  /blog/forgiving-bullies-melissa-wilson-thegrassgetsgreener-com/  301
+/blog/battling-misinformation-shane-greenup-rbutr/*  /blog/battling-misinformation-shane-greenup-rbutr/  301
+/blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/*  /blog/easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy/  301
+/blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/*  /blog/suicidal-thoughts-with-timothy-lawson-of-one2manyproject/  301
+/blog/saving-third-world-gavin-nicole-welch/*  /blog/saving-third-world-gavin-nicole-welch/  301
+/blog/empowering-citizens-tom-felipe-poplus/*  /blog/empowering-citizens-tom-felipe-poplus/  301
+/blog/easing-childrens-pain-david-rose-togiveasmile/*  /blog/easing-childrens-pain-david-rose-togiveasmile/  301
+/blog/saving-future-education-shawn-scott-schoolboard/*  /blog/saving-future-education-shawn-scott-schoolboard/  301
+/blog/how-to-disrupt-compassionately-evo-terra-bigbounce/*  /blog/how-to-disrupt-compassionately-evo-terra-bigbounce/  301
+/blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/*  /blog/find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire/  301
+/blog/inspiring-world-robert-neely-inspiremore/*  /blog/inspiring-world-robert-neely-inspiremore/  301
+/blog/collaboration-saves-day-lucas-cioffi-qiqochat/*  /blog/collaboration-saves-day-lucas-cioffi-qiqochat/  301
+/blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/*  /blog/improv-builds-compassion-gary-ware-breakthrough-cocktail/  301
+/blog/generosity-philosophy-kim-trumbo/*  /blog/generosity-philosophy-kim-trumbo/  301
+
+# Pagination, author, and tag archives. More specific filename rules are above.
+/page  /  301
+/page/  /  301
+/page/*  /  301
+/blog/author  /  301
+/blog/author/  /  301
+/blog/author/*  /  301
+/blog/tag  /  301
+/blog/tag/  /  301
+/blog/tag/*  /  301
+
+# Old WordPress pages that are not rebuilt.
+/contact  /about/  301
+/contact/  /about/  301
+/contact/*  /about/  301
+/appreciate  /  301
+/appreciate/  /  301
+/appreciate/*  /  301
+/privacy  /  301
+/privacy/  /  301
+/privacy/*  /  301
+/comments  /  301
+/comments/  /  301
+/comments/*  /  301
+
+# Share leftovers under About; /about/ itself is a real page.
+/about/*  /about/  301
 
 # Convenience: /blog used to be a directory listing, not an episode.
 /blog  /  301
 /blog/  /  301
+
+# WordPress / player / HTTrack artifacts.
+/c.html  /  301
+/g.html  /  301
+/mediaelement-and-player.html  /  301
+/mediaelement.min.html  /  301
+/xmlrpc.php  /  301
+/xmlrpc0db0.php  /  301
+/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+  /  301
+/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/  /  301
+/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/*  /  301

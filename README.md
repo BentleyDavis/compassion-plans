@@ -23,11 +23,13 @@ Keep the `episodes` array in episode order (oldest first). Then run `node build.
      "post_id": "1234",
      "guid": "http://compassionplans.com/?p=1234",
      "pubDate": "Thu, 01 Jan 2015 06:00:00 +0000",
-     "description": "Plain-text description for the RSS feed."
+     "description": "Plain-text description for the RSS feed.",
+     "image": "/images/episodes/example-500x250.jpg"
    }
    ```
 
    - `slug` is the path after `/blog/`. For an existing episode, use the original WordPress slug so the old URL keeps working.
+   - `image` is optional. Put the file in `assets/episodes/` and point this field at `/images/episodes/<filename>`. It is shown on the home-page list and at the top of the episode page. If `image` is omitted or null, a listed episode falls back to the YouTube thumbnail (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`); otherwise no image is shown.
    - `post_id` is the old WordPress post ID, used for `/?p=1234` shortlinks. `build.js` requires it; use a unique placeholder only if the episode never had a WordPress page.
    - `guid` and `pubDate` should match the original feed when the episode already existed, so subscribers do not see a duplicate. For a new episode, use a stable unique guid and the real publication date.
    - `description` is used in the RSS item, not on the episode page.
@@ -76,7 +78,9 @@ node build.js
 npx --yes serve public
 ```
 
-`npx serve` will show `/blog/<slug>/` and the RSS file at `/feed.xml`. The old feed paths (`/feed/podcast/`, `/feed/`, and the no-slash variants) and WordPress shortlinks (`/?p=<id>`) are declared in `public/_redirects` and only take effect on Netlify, where those feed URLs are also served as `application/rss+xml; charset=utf-8`.
+`npx serve` will show `/blog/<slug>/`, `/about/`, and the RSS file at `/feed.xml`. The old feed paths (`/feed/podcast/`, `/feed/`, and the no-slash variants), WordPress shortlinks (`/?p=<id>`), truncated slugs, HTTrack `index*.html` stubs, and other leftover WordPress paths are declared in `public/_redirects` and only take effect on Netlify, where those feed URLs are also served as `application/rss+xml; charset=utf-8`.
+
+The About page uses the old About text (without the email signup form) and is linked from the header and footer. Contact, Appreciate, and Privacy URLs redirect to About or home rather than being rebuilt.
 
 On Netlify, the canonical episode URL is `/blog/<slug>/` (HTTP 200). A request without the trailing slash is 301-redirected to the slash URL by Netlify Pretty URLs, which is the same behavior the old WordPress site used. Netlify normalizes trailing slashes before redirect rules run, so both forms cannot be served as 200.
 

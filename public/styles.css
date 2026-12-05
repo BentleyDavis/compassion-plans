@@ -151,6 +151,28 @@ h1, h2, h3, h4 {
   background: #fff;
 }
 
+.front-index-thumbnail,
+.single-post-thumbnail {
+  display: block;
+  max-width: 78rem;
+  margin: 0 auto;
+  background: #b2b2b2;
+}
+
+.front-index-thumbnail img,
+.single-post-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.index-box.has-thumbnail {
+  margin-top: 0;
+}
+
 .page-title,
 .entry-title {
   margin: 0 0 2rem;

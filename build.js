@@ -9,6 +9,94 @@ const DATA_PATH = path.join(ROOT, "episodes.json");
 const ASSETS = path.join(ROOT, "assets");
 const OUT = path.join(ROOT, "public");
 
+const DINK_PODCAST_URL = "http://www.dink-lifestyle-business.com/podcast/bentley-davis/";
+
+// WordPress page shortlinks found in HTTrack "Page has moved" stubs.
+// Contact and privacy/appreciate pages are not rebuilt; send people to About or home.
+const PAGE_SHORTLINKS = {
+  281: "/about/", // About
+  461: "/", // Privacy Policy — not recreated
+  611: "/about/", // Contact — no form on the new site
+  761: "/", // Appreciate / support — no signup or social widgets
+};
+
+// Root hashed index*.html files from HTTrack, keyed by WordPress ?p= id.
+const HTTRACK_INDEX_FILES = {
+  "index90ee.html": 1371,
+  "index46de.html": 551,
+  "index2bd3.html": 861,
+  "index78e6.html": 1161,
+  "index7886.html": 1191,
+  "index111c.html": 1901,
+  "index688e.html": 2141,
+  "index8fb7.html": 2341,
+  "index47f0.html": 2441,
+  "index0c81.html": 2671,
+  "indexfb81.html": 2731,
+  "indexa6de.html": 2921,
+  "indexa487.html": 3151,
+  "indexb726.html": 3451,
+  "indexd4fd.html": 3521,
+  "index73e1.html": 3601,
+  "indexace5.html": 3671,
+  "index176d.html": 3751,
+  "index7a2b.html": 3801,
+  "index2591.html": 1821,
+  "index0cca.html": 2011,
+  "index73fa.html": 281,
+  "indexfe24.html": 461,
+  "indexb702.html": 611,
+  "index5e02.html": 761,
+};
+
+// Truncated slug folders from the HTTrack/Azure path-length limit.
+const TRUNCATED_SLUGS = {
+  "4-peace-in-the-middle-east-and-on-your-street-s":
+    "4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org",
+  "find-focus-compassion-jv-crum-iii-conscious-wor":
+    "find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire",
+};
+
+// Root-style episode filenames saved by HTTrack (many of the HTML bodies were 404s).
+const LEGACY_EPISODE_FILES = [
+  "CP0001_Why_Compassion_Plans_with_Bentley_Davis.html",
+  "CP_0002_Running_over_the_Debt_Monster_-_James_Kinson_of_Cash_Car_Convert.html",
+  "CP_0003_Empowering_Other_People_-_Ellory_Wells.html",
+  "CP_0004_Peace_in_the_middle_east_and_on_your_street_-_Steven_Rubenstein_of_Agreedis_org.html",
+  "CP0005_Marketing_is_compassion_with_Tad_Hargraves_of_MarketingForHippies.html",
+  "CP0006_Forgiving_Bullies_with_Melissa_Wilson_from_theGrassGetsGreener.html",
+  "CP0007_Battling_Misinformation_with_Shane_Greenup_of_rbutr.html",
+  "CP0008_Easing_Difficult_Pregnancies_with_Rachel_Dewell_of_Hyper_G_Pregnancy.html",
+  "CP0009_Suicidal_Thoughts_with_Timothy_Lawson_of_One2ManyProject.html",
+  "CP0010_Saving_the_Third_World_with_Gavin_and_Nicole_Welch.html",
+  "CP0011_Empowering_Citizens_with_Tom_and_Felipe_from_Poplus_org.html",
+  "CP0012_Easing_Childrens_Pain_with_David_Rose_from_ToGiveASmile.html",
+  "CP0013_Saving_our_Future_through_education_with_Shawn_Scott_with_Schoolboard.html",
+  "CP0014_How_to_Disrupt_Compassionately_with_Evo_Terra_of_bigbounce.html",
+  "CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.html",
+  "CP0015_Find_and_Focus_Your_Compassion_with_JV_Crum_III_from_Conscious_World_Foundation_and_Conscious_Millionaire.ae",
+  "CP0016_Inspiring_the_World_with_Robert_Neely_from_InspireMore.html",
+  "CP0017_Collaboration_Saves_the_day_with_Lucas_Cioffi_of_QiqoChat.html",
+  "CP0018_Improv_Builds_Compassion_with_Gary_Ware_of_Breakthrough_Cocktail.html",
+  "CP0019_What_is_your_generosity_philosophy_with_Kim_Trumbo_of_Generosity_Philosophy.html",
+  "Q0001_Compassion_moves_to_Vegas_-_Rachel_Rofe.html",
+  "Q0002_Unromantic_Love_Esther_Day_August_3_TFIOS.html",
+];
+
+const LEGACY_FILE_PREFIXES = [
+  "/",
+  "/about/",
+  "/page/2/",
+  "/page/3/",
+  "/blog/author/bentley-davis/",
+  "/blog/author/bentley-davis/page/2/",
+  "/blog/author/bentley-davis/page/3/",
+  "/blog/tag/improv/",
+  "/blog/tag/quickie/",
+  "/blog/4-peace-in-the-middle-east-and-on-your-street-s/",
+  "/blog/find-focus-compassion-jv-crum-iii-conscious-wor/",
+];
+
 function esc(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -34,6 +122,24 @@ function isListed(ep) {
   return ep.listed === true && Boolean(ep.youtube_id);
 }
 
+function episodeImageSrc(ep) {
+  if (ep.image) return ep.image;
+  if (ep.youtube_id) {
+    return `https://i.ytimg.com/vi/${encodeURIComponent(ep.youtube_id)}/hqdefault.jpg`;
+  }
+  return null;
+}
+
+function episodeImageBlock(ep, { linked = false } = {}) {
+  const src = episodeImageSrc(ep);
+  if (!src) return "";
+  const img = `<img src="${esc(src)}" alt="${esc(ep.title)}">`;
+  if (linked) {
+    return `      <a class="front-index-thumbnail" href="${esc(episodePath(ep.slug))}">${img}</a>\n`;
+  }
+  return `      <div class="single-post-thumbnail">${img}</div>\n`;
+}
+
 function formatDate(pubDate) {
   const d = new Date(pubDate);
   if (Number.isNaN(d.getTime())) return "";
@@ -47,6 +153,7 @@ function formatDate(pubDate) {
 
 function layout({ title, body, extraHead = "", current = "" }) {
   const episodesClass = current === "episodes" ? " class=\"current-menu-item\"" : "";
+  const aboutClass = current === "about" ? " class=\"current-menu-item\"" : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,12 +174,13 @@ ${extraHead}</head>
     <nav id="site-navigation" class="main-navigation" role="navigation">
       <ul class="menu">
         <li${episodesClass}><a href="/">Episodes</a></li>
+        <li${aboutClass}><a href="/about/">About</a></li>
       </ul>
     </nav>
   </header>
 ${body}
   <footer class="site-footer">
-    <p><a href="/">Compassion Plans</a></p>
+    <p><a href="/">Compassion Plans</a> · <a href="/about/">About</a></p>
   </footer>
 </body>
 </html>
@@ -99,12 +207,16 @@ function homePage(site, episodes) {
       const excerpt = ep.description
         ? `      <div class="entry-content">\n        <p>${esc(ep.description)}</p>\n      </div>\n`
         : "";
-      return `    <article class="index-box">
-      <header class="entry-header">
-        <h2 class="entry-title"><a href="${esc(episodePath(ep.slug))}">${esc(ep.title)}</a></h2>
-        ${date ? `<p class="entry-meta"><time datetime="${esc(ep.pubDate)}">${esc(date)}</time></p>` : ""}
-      </header>
-${excerpt}      <p class="continue-reading"><a href="${esc(episodePath(ep.slug))}">Continue reading</a></p>
+      const thumb = episodeImageBlock(ep, { linked: true });
+      const boxClass = episodeImageSrc(ep) ? "index-box has-thumbnail" : "index-box";
+      return `    <article>
+${thumb}      <div class="${boxClass}">
+        <header class="entry-header">
+          <h2 class="entry-title"><a href="${esc(episodePath(ep.slug))}">${esc(ep.title)}</a></h2>
+          ${date ? `<p class="entry-meta"><time datetime="${esc(ep.pubDate)}">${esc(date)}</time></p>` : ""}
+        </header>
+${excerpt}        <p class="continue-reading"><a href="${esc(episodePath(ep.slug))}">Continue reading</a></p>
+      </div>
     </article>`;
     })
     .join("\n");
@@ -163,11 +275,13 @@ function episodePage(site, ep, prev, next) {
       `<a class="nav-next" href="${esc(episodePath(next.slug))}">Next: ${esc(next.title)}</a>`
     );
   }
+  const thumb = episodeImageBlock(ep);
+  const boxClass = episodeImageSrc(ep) ? "index-box has-thumbnail" : "index-box";
   return layout({
     title: `${ep.title} — ${site.name}`,
     body: `  <div class="site-content single">
     <main class="site-main" role="main">
-      <article class="index-box">
+${thumb}      <article class="${boxClass}">
         <header class="entry-header">
           <h1 class="entry-title">${esc(ep.title)}</h1>
           ${date ? `<p class="entry-meta"><time datetime="${esc(ep.pubDate)}">${esc(date)}</time></p>` : ""}
@@ -178,6 +292,28 @@ ${desc}
       <nav class="post-navigation">
         ${nav.join("\n        ")}
       </nav>
+    </main>
+  </div>`,
+  });
+}
+
+function aboutPage(site) {
+  const dink = `      <p>Podcasts that interviewed me:</p>
+      <p><a href="${esc(DINK_PODCAST_URL)}">DINK LifeStyle Business</a></p>`;
+  return layout({
+    title: `About — ${site.name}`,
+    current: "about",
+    body: `  <div class="site-content single">
+    <main class="site-main" role="main">
+      <article class="index-box">
+        <header class="entry-header">
+          <h1 class="entry-title">About</h1>
+        </header>
+        <div class="entry-content">
+${paragraphs(site.intro)}
+${dink}
+        </div>
+      </article>
     </main>
   </div>`,
   });
@@ -394,6 +530,28 @@ h1, h2, h3, h4 {
   background: #fff;
 }
 
+.front-index-thumbnail,
+.single-post-thumbnail {
+  display: block;
+  max-width: 78rem;
+  margin: 0 auto;
+  background: #b2b2b2;
+}
+
+.front-index-thumbnail img,
+.single-post-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.index-box.has-thumbnail {
+  margin-top: 0;
+}
+
 .page-title,
 .entry-title {
   margin: 0 0 2rem;
@@ -534,17 +692,38 @@ h1, h2, h3, h4 {
 `;
 }
 
+function legacyFileToCode(filename) {
+  const m =
+    String(filename).match(/^(CP)_?0*(\d+)/i) ||
+    String(filename).match(/^(Q)_?0*(\d+)/i);
+  if (!m) return null;
+  const n = Number(m[2]);
+  const prefix = m[1].toUpperCase();
+  if (prefix === "Q") return `Q${String(n).padStart(4, "0")}`;
+  return `CP${String(n).padStart(4, "0")}`;
+}
+
+function destForPostId(episodes, postId) {
+  const ep = episodes.find((item) => String(item.post_id) === String(postId));
+  if (ep) return episodePath(ep.slug);
+  if (PAGE_SHORTLINKS[postId]) return PAGE_SHORTLINKS[postId];
+  return null;
+}
+
 function redirects(episodes) {
+  const byCode = new Map(episodes.map((ep) => [ep.code, ep]));
   const lines = [
     "# Generated by build.js. Do not edit by hand.",
     "",
     "# RSS feed: serve the same document at the old WordPress feed paths.",
     "/feed/podcast/  /feed.xml  200",
     "/feed/podcast  /feed.xml  200",
+    "/feed/podcast/index.html  /feed.xml  200",
     "/feed/  /feed.xml  200",
     "/feed  /feed.xml  200",
+    "/feed/index.html  /feed.xml  200",
     "",
-    "# WordPress shortlinks (/?p=<id>) rewrite to the episode page.",
+    "# WordPress shortlinks (/?p=<id>) rewrite to the episode or page.",
     "# Query params go between the from-path and the to-path in _redirects.",
     "# force (!) is required because / and /index.html already exist.",
   ];
@@ -553,10 +732,97 @@ function redirects(episodes) {
     lines.push(`/ p=${ep.post_id}  ${dest}  200!`);
     lines.push(`/index.html p=${ep.post_id}  ${dest}  200!`);
   }
+  lines.push(`/ p=281  /about/index.html  200!`);
+  lines.push(`/index.html p=281  /about/index.html  200!`);
+  lines.push("/ p=461  /index.html  200!");
+  lines.push("/index.html p=461  /index.html  200!");
+  lines.push(`/ p=611  /about/index.html  200!`);
+  lines.push(`/index.html p=611  /about/index.html  200!`);
+  lines.push("/ p=761  /index.html  200!");
+  lines.push("/index.html p=761  /index.html  200!");
+
+  lines.push("");
+  lines.push("# HTTrack hashed index*.html stubs (meta-refresh from ?p=).");
+  for (const [file, postId] of Object.entries(HTTRACK_INDEX_FILES)) {
+    const dest = destForPostId(episodes, postId);
+    if (!dest) throw new Error(`No destination for HTTrack file ${file} (?p=${postId})`);
+    lines.push(`/${file}  ${dest}  301`);
+  }
+  lines.push("/index384b.html  /  301");
+
+  lines.push("");
+  lines.push("# Truncated slug folders from the old mirror’s path-length limit.");
+  for (const [truncated, full] of Object.entries(TRUNCATED_SLUGS)) {
+    lines.push(`/blog/${truncated}  /blog/${full}/  301`);
+    lines.push(`/blog/${truncated}/  /blog/${full}/  301`);
+    lines.push(`/blog/${truncated}/*  /blog/${full}/  301`);
+  }
+
+  lines.push("");
+  lines.push("# HTTrack root-style episode filenames (often 404 bodies in the mirror).");
+  for (const file of LEGACY_EPISODE_FILES) {
+    const code = legacyFileToCode(file);
+    const ep = byCode.get(code);
+    if (!ep) throw new Error(`No episode for legacy file ${file} (${code})`);
+    const dest = episodePath(ep.slug);
+    for (const prefix of LEGACY_FILE_PREFIXES) {
+      lines.push(`${prefix}${file}  ${dest}  301`);
+    }
+  }
+
+  lines.push("");
+  lines.push("# Share, feed, and other leftovers under each real episode URL.");
+  for (const ep of episodes) {
+    lines.push(`/blog/${ep.slug}/*  /blog/${ep.slug}/  301`);
+  }
+
+  lines.push("");
+  lines.push("# Pagination, author, and tag archives. More specific filename rules are above.");
+  lines.push("/page  /  301");
+  lines.push("/page/  /  301");
+  lines.push("/page/*  /  301");
+  lines.push("/blog/author  /  301");
+  lines.push("/blog/author/  /  301");
+  lines.push("/blog/author/*  /  301");
+  lines.push("/blog/tag  /  301");
+  lines.push("/blog/tag/  /  301");
+  lines.push("/blog/tag/*  /  301");
+
+  lines.push("");
+  lines.push("# Old WordPress pages that are not rebuilt.");
+  lines.push("/contact  /about/  301");
+  lines.push("/contact/  /about/  301");
+  lines.push("/contact/*  /about/  301");
+  lines.push("/appreciate  /  301");
+  lines.push("/appreciate/  /  301");
+  lines.push("/appreciate/*  /  301");
+  lines.push("/privacy  /  301");
+  lines.push("/privacy/  /  301");
+  lines.push("/privacy/*  /  301");
+  lines.push("/comments  /  301");
+  lines.push("/comments/  /  301");
+  lines.push("/comments/*  /  301");
+
+  lines.push("");
+  lines.push("# Share leftovers under About; /about/ itself is a real page.");
+  lines.push("/about/*  /about/  301");
+
   lines.push("");
   lines.push("# Convenience: /blog used to be a directory listing, not an episode.");
   lines.push("/blog  /  301");
   lines.push("/blog/  /  301");
+
+  lines.push("");
+  lines.push("# WordPress / player / HTTrack artifacts.");
+  lines.push("/c.html  /  301");
+  lines.push("/g.html  /  301");
+  lines.push("/mediaelement-and-player.html  /  301");
+  lines.push("/mediaelement.min.html  /  301");
+  lines.push("/xmlrpc.php  /  301");
+  lines.push("/xmlrpc0db0.php  /  301");
+  lines.push("/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+  /  301");
+  lines.push("/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/  /  301");
+  lines.push("/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/*  /  301");
   lines.push("");
   return lines.join("\n");
 }
@@ -575,6 +841,12 @@ function copyAssets() {
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(path.join(ASSETS, "header.png"), path.join(dest, "header.png"));
   fs.copyFileSync(path.join(ASSETS, "pattern.svg"), path.join(dest, "pattern.svg"));
+  const epSrc = path.join(ASSETS, "episodes");
+  const epDest = path.join(dest, "episodes");
+  fs.mkdirSync(epDest, { recursive: true });
+  for (const name of fs.readdirSync(epSrc)) {
+    fs.copyFileSync(path.join(epSrc, name), path.join(epDest, name));
+  }
 }
 
 function main() {
@@ -600,6 +872,12 @@ function main() {
     if (typeof ep.listed !== "boolean") {
       throw new Error(`Episode ${ep.code} is missing a boolean listed flag`);
     }
+    if (ep.image) {
+      const imageFile = path.join(ASSETS, "episodes", path.basename(ep.image));
+      if (!fs.existsSync(imageFile)) {
+        throw new Error(`Episode ${ep.code} image is missing: ${imageFile}`);
+      }
+    }
     if (ep.youtube_id) {
       if (ids.has(ep.youtube_id)) throw new Error(`Duplicate youtube_id ${ep.youtube_id}`);
       ids.add(ep.youtube_id);
@@ -622,6 +900,7 @@ function main() {
   rmDir(OUT);
   write(path.join(OUT, "styles.css"), styles());
   write(path.join(OUT, "index.html"), homePage(site, episodes));
+  write(path.join(OUT, "about", "index.html"), aboutPage(site));
   write(path.join(OUT, "404.html"), notFoundPage(site));
   write(path.join(OUT, "feed.xml"), rssFeed(site, episodes));
   write(path.join(OUT, "_redirects"), redirects(episodes));
@@ -640,7 +919,7 @@ function main() {
   });
 
   console.log(
-    `Wrote ${episodes.length} episode pages (${listed.length} listed) and feed.xml to ${OUT}`
+    `Wrote ${episodes.length} episode pages (${listed.length} listed), about, and feed.xml to ${OUT}`
   );
 }
 
