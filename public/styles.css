@@ -306,6 +306,47 @@ h1, h2, h3, h4 {
   color: var(--link);
 }
 
+.entry-content h2 {
+  margin: 0 0 1rem;
+  font-size: 2.4rem;
+  line-height: 1.3em;
+}
+
+.entry-content blockquote {
+  margin: 0 0 1.5em;
+  padding: 0 0 0 1.2em;
+  border-left: 3px solid var(--card-border);
+}
+
+.entry-content blockquote p {
+  margin: 0;
+}
+
+.show-links {
+  margin: 2em 0 0;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--card-border);
+}
+
+.show-links h2 {
+  margin: 0 0 1rem;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--heading);
+}
+
+.show-links ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.show-links li {
+  margin: 0 0 0.7em;
+  font-size: 2rem;
+  line-height: 1.5em;
+}
+
 .continue-reading {
   margin: 0;
   font-family: "Lato", sans-serif;

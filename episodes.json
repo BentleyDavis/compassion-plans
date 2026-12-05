@@ -46,7 +46,30 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0002.mp3",
       "audio_bytes": 32877341,
       "duration_seconds": 1369,
-      "episode_number": 2
+      "episode_number": 2,
+      "intro_html": "      <p>How much better could you focus on making the world a better place if you didn’t have a car payment holding you back financially?</p>\n      <p>James Kinson provides specific tactics and tools so people can get out of perpetual car payments, which makes a dramatic difference in many people’s finances.</p>",
+      "notes_html": "      <h2>Quotes</h2>\n      <blockquote>\n        <p>“A lot of people are indentured servants to their car loans”</p>\n      </blockquote>\n      <blockquote>\n        <p>“I’m about breaking the myth that people have to have car loans their whole life”</p>\n      </blockquote>\n      <blockquote>\n        <p>“The less money you are paying for a vehicle the more research you need to do”</p>\n      </blockquote>\n      <blockquote>\n        <p>“In the first year of owning a $32,000 car they just lost $7,800 of value.”</p>\n      </blockquote>",
+      "links": [
+        {
+          "text": "CashCarConvert.com",
+          "url": "https://cashcarconvert.com/",
+          "after": " – James’ site and podcast"
+        },
+        {
+          "text": "The Total Money Makeover: Classic Edition: A Proven Plan for Financial Fitness",
+          "url": "https://www.amazon.com/gp/product/B00DNBE8P6/ref=as_li_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=B00DNBE8P6&linkCode=as2&tag=compassionplans-20",
+          "after": " by ",
+          "suffix_text": "Dave Ramsey",
+          "suffix_url": "https://www.amazon.com/stores/Dave-Ramsey/author/B000APQ02W?tag=compassionplans-20"
+        },
+        {
+          "text": "You’re Broke Because You Want to Be: How to Stop Getting By and Start Getting Ahead",
+          "url": "https://www.amazon.com/gp/product/B000UZJRG8/ref=as_li_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=B000UZJRG8&linkCode=as2&tag=compassionplans-20",
+          "after": " by ",
+          "suffix_text": "Larry Winget",
+          "suffix_url": "https://www.amazon.com/stores/Larry-Winget/author/B001H6PN9E?tag=compassionplans-20"
+        }
+      ]
     },
     {
       "code": "CP0003",
@@ -62,7 +85,20 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0003.mp3",
       "audio_bytes": 33906529,
       "duration_seconds": 1414,
-      "episode_number": 3
+      "episode_number": 3,
+      "notes_html": "      <p><strong>Lesson Learned</strong></p>\n      <p>“If you think ‘if I built it they will come.’ That is false!”</p>\n      <p><strong>First Step to following your passion</strong></p>\n      <p>Write it out then do something about it.</p>\n      <p><strong>How we can help Ellory:</strong></p>\n      <ul>\n        <li>Share his website and podcasts</li>\n        <li>Promote your friends work. Share it like you do with popular content. (Help each other into the boat)</li>\n      </ul>",
+      "links": [
+        {
+          "text": "ElloryWells.com",
+          "url": "https://www.ellorywells.com/",
+          "after": " – Ellory’s website"
+        },
+        {
+          "text": "When I Was Laid Off in 2009",
+          "url": "https://www.ellorywells.com/laid-off/",
+          "after": " – Ellory’s blog post about being laid off"
+        }
+      ]
     },
     {
       "code": "CP0004",
@@ -78,7 +114,13 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0004.mp3",
       "audio_bytes": 21294699,
       "duration_seconds": 886,
-      "episode_number": 4
+      "episode_number": 4,
+      "links": [
+        {
+          "text": "The video of Steve’s Speech on Agreedis.org",
+          "url": "https://www.youtube.com/watch?v=SeCdoab8ye8"
+        }
+      ]
     },
     {
       "code": "Q0001",
@@ -94,7 +136,14 @@
       "audio_url": "https://audio.compassionplans.com/episodes/Q0001.mp3",
       "audio_bytes": 2703080,
       "duration_seconds": 111,
-      "episode_type": "bonus"
+      "episode_type": "bonus",
+      "links": [
+        {
+          "text": "We are so powerful",
+          "url": "https://rachelrofe.com/we-are-all-so-powerful",
+          "after": " – Rachel’s blog post"
+        }
+      ]
     },
     {
       "code": "CP0005",
@@ -110,7 +159,22 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0005.mp3",
       "audio_bytes": 49532914,
       "duration_seconds": 2269,
-      "episode_number": 5
+      "episode_number": 5,
+      "links": [
+        {
+          "text": "MarketingForHippies.com",
+          "url": "https://marketingforhippies.com/",
+          "after": " – Tad’s website"
+        },
+        {
+          "text": "UnlockTheGame.com",
+          "url": "https://unlockthegame.com/"
+        },
+        {
+          "text": "Pacifism as Pathology: Reflections on the Role of Armed Struggle in North America",
+          "url": "https://www.amazon.com/gp/product/1904859186/ref=as_li_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=1904859186&linkCode=as2&tag=compassionplans-20"
+        }
+      ]
     },
     {
       "code": "Q0002",
@@ -126,7 +190,18 @@
       "audio_url": "https://audio.compassionplans.com/episodes/Q0002.mp3",
       "audio_bytes": 3328072,
       "duration_seconds": 137,
-      "episode_type": "bonus"
+      "episode_type": "bonus",
+      "notes_html": "      <p>Esther Day commemorates the birthday of Esther Earl who died of thyroid cancer in 2010 at the age of 16. She was one of the inspirations for the book and movie “The Fault in Our Stars”. The author John Green asked Esther how we should celebrate her birthday in perpetuity and she could choose anything she wanted. She asked that it be a day for love and family. You can see brothers John and Hank Green saying I Love You to each other on their YouTube Channel. I encourage you to go through the great videos and blogs about her and her impact. It will fill you with love and hope.</p>\n      <p>A charity was established in her memory. “This Star Won’t Go Out” is a non-profit foundation serving families with children diagnosed with life-threatening cancer. Caring for a seriously ill child creates tremendous stress for the family system. TSWGO’s goal is to help families through financial gifts given with no strings attached. These gifts can be used for medical expenses, items needed by the child with cancer, or personal expenses due to the financial strain of caring for a child with cancer.</p>\n      <p>As they say in Nerdfighteria, don’t forget to be awesome.</p>",
+      "links": [
+        {
+          "text": "Nerdfighteria Wiki – Esther Day",
+          "url": "https://nerdfighteria.info/article/1103"
+        },
+        {
+          "text": "This Star Won’t Go Out Charity",
+          "url": "https://www.tswgo.org/"
+        }
+      ]
     },
     {
       "code": "CP0006",
@@ -158,7 +233,19 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0007.mp3",
       "audio_bytes": 67430474,
       "duration_seconds": 2808,
-      "episode_number": 7
+      "episode_number": 7,
+      "intro_html": "      <p>Shane has over 20,000 people using his tool to combat misinformation on the internet. <a href=\"https://rbutr.com/\">rbutr.com</a> will tell you if the website you are on has been rebutted (challenged) by another web page so you can see the whole context.</p>",
+      "notes_html": "      <h2>Quotes from the Show</h2>\n      <blockquote>\n        <p>“We are trying to solve the root of all pain”</p>\n      </blockquote>",
+      "links": [
+        {
+          "text": "rbutr.com",
+          "url": "https://rbutr.com/"
+        },
+        {
+          "text": "Pascal’s Wager",
+          "url": "https://en.wikipedia.org/wiki/Pascal's_Wager"
+        }
+      ]
     },
     {
       "code": "CP0008",
@@ -190,7 +277,8 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0009.mp3",
       "audio_bytes": 67399680,
       "duration_seconds": 2870,
-      "episode_number": 9
+      "episode_number": 9,
+      "intro_html": "      <p>Tim Lawson was inspired to start the 1, 2, Many Project after seeing media coverage of the epidemic of veteran suicide concentrate on the statistics rather than the human beings caught inside the crisis. As a veteran and a survivor of suicidal behavior, Tim wanted to change the conversation to engage the broader community in proactive solutions. The overarching conclusion from his interviews with survivors, friends and family who have lost loved ones to suicide, and medical professionals is that through empathy, mentorship, and repurposing, we can help each other.</p>\n      <p>http://one2manyproject.com</p>"
     },
     {
       "code": "CP0010",
@@ -206,7 +294,14 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0010.mp3",
       "audio_bytes": 50870315,
       "duration_seconds": 2313,
-      "episode_number": 10
+      "episode_number": 10,
+      "links": [
+        {
+          "text": "The Real Estate Loop",
+          "url": "https://www.thereloop.com/",
+          "after": " – Gavin’s website"
+        }
+      ]
     },
     {
       "code": "CP0011",
@@ -238,7 +333,13 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0012.mp3",
       "audio_bytes": 37672348,
       "duration_seconds": 1568,
-      "episode_number": 12
+      "episode_number": 12,
+      "links": [
+        {
+          "text": "ToGiveASmile.com",
+          "url": "https://togiveasmile.com/"
+        }
+      ]
     },
     {
       "code": "CP0013",
@@ -254,7 +355,18 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0013.mp3",
       "audio_bytes": 40791519,
       "duration_seconds": 2547,
-      "episode_number": 13
+      "episode_number": 13,
+      "links": [
+        {
+          "text": "GetSchoolboard.com",
+          "url": "https://getschoolboard.com/"
+        },
+        {
+          "text": "@ShawnDotScott",
+          "url": "https://x.com/shawndotscott",
+          "after": " – Shawn on Twitter"
+        }
+      ]
     },
     {
       "code": "CP0014",
@@ -270,7 +382,22 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0014.mp3",
       "audio_bytes": 45282687,
       "duration_seconds": 2828,
-      "episode_number": 14
+      "episode_number": 14,
+      "intro_html": "      <p>Evo Terra is the Chief Disruption Officer at <a href=\"https://www.bigbounce.co/\">Big Bounce</a>. He has led innovative and disruptive strategies for 20 years. In business, he’s launched and managed enterprise-level commerce platforms and directed international agency teams. As an educator, he’s hosted nationally syndicated radio programs, authored many instructional books, and is a nationally known speaker. As an entrepreneur, he’s launched many startups, all with varying degrees of success. Through it all, Evo stays focused on emerging trends, the impact of science on society, and the importance of critical thinking.</p>\n      <p>In this episode Evo tells us how to know if we are disruptive and analyzes 3 examples of compassionate businesses and how they can increase their impact.</p>",
+      "links": [
+        {
+          "text": "EvoTerra.com",
+          "url": "https://evoterra.me/"
+        },
+        {
+          "text": "Evo’s About.me page",
+          "url": "https://about.me/evoterra"
+        },
+        {
+          "text": "Big Bounce",
+          "url": "https://www.bigbounce.co/"
+        }
+      ]
     },
     {
       "code": "CP0015",
@@ -282,7 +409,22 @@
       "description": "J V shares with us how we can find and focus our compassion by consciously exploring our passion, abilities and our society.",
       "guid": "http://compassionplans.com/?p=3521",
       "pubDate": "Thu, 02 Oct 2014 06:00:09 +0000",
-      "image": "/images/episodes/JV_Large-700x250.jpg"
+      "image": "/images/episodes/JV_Large-700x250.jpg",
+      "notes_html": "      <p>J V Crum III, JD, MBA, became a self-made entrepreneur millionaire in his twenties. He is a best selling author, certified business coach, licensed attorney, speaker, entrepreneur, visionary strategist, investor, and CEO / Founder of Conscious Millionaire Institute LLC, a global entrepreneur business coaching, training, and wealth product business.</p>\n      <p>The Conscious World Foundation Inc. is a 501c(3) nonprofit organization. It supports our Conscious World Training programs that will expand globally with the goal of working with youth in more than 160 countries. Our intent is to help create the next generation of worldwide conscious leaders.</p>\n      <p>The Foundation’s annual event is the global Conscious World Day; this is a day to celebrate youth and their potential to lead us to a greater future. Each year, Conscious World Day will feature the stories of young people, from around the world, who are standing up to enact change that benefits humanity.</p>\n      <p>Young people, aged six to twenty-five, from all countries are eligible to be selected as a Conscious World Youth Leader. Each honoree will have the opportunity to be featured on the Conscious World Day audio interviews, which will be broadcast globally, Saturday, October 18, 2014.</p>",
+      "links": [
+        {
+          "text": "The Esalen Institute",
+          "url": "https://www.esalen.org/"
+        },
+        {
+          "text": "Conscious Millionaire Institute",
+          "url": "https://consciousmillionaire.com/"
+        },
+        {
+          "text": "Conscious World Foundation",
+          "url": "https://consciousmillionaire.com/conscious-world/"
+        }
+      ]
     },
     {
       "code": "CP0016",
@@ -298,7 +440,21 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0016.mp3",
       "audio_bytes": 36862571,
       "duration_seconds": 2309,
-      "episode_number": 16
+      "episode_number": 16,
+      "links": [
+        {
+          "text": "InspireMore.com",
+          "url": "https://www.inspiremore.com/"
+        },
+        {
+          "text": "Notes Essays—Peter Thiel’s CS183: Startup—Stanford, Spring 2012",
+          "url": "https://blakemasters.tumblr.com/peter-thiels-cs183-startup"
+        },
+        {
+          "text": "John Loomer’s social marketing blog",
+          "url": "https://www.jonloomer.com/"
+        }
+      ]
     },
     {
       "code": "CP0017",
@@ -314,7 +470,8 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0017.mp3",
       "audio_bytes": 38322194,
       "duration_seconds": 2393,
-      "episode_number": 17
+      "episode_number": 17,
+      "intro_html": "      <p>Lucas Cioffi is the founder of <a href=\"https://qiqochat.com/\">QiqoChat</a>. He is an Iraq War veteran turned software developer. While serving for three years on the board of a national non-profit with 1700 members, he saw the potential for new tools to make sharing knowledge more fun &amp; efficient.</p>"
     },
     {
       "code": "CP0018",
@@ -330,7 +487,18 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0018.mp3",
       "audio_bytes": 40172917,
       "duration_seconds": 2509,
-      "episode_number": 18
+      "episode_number": 18,
+      "links": [
+        {
+          "text": "Breakthrough Play",
+          "url": "https://www.breakthroughplay.com/",
+          "after": " (formerly Breakthrough Cocktail)"
+        },
+        {
+          "text": "compassionit.com",
+          "url": "https://compassionit.com/"
+        }
+      ]
     },
     {
       "code": "CP0019",
@@ -346,7 +514,18 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0019.mp3",
       "audio_bytes": 26719789,
       "duration_seconds": 1668,
-      "episode_number": 19
+      "episode_number": 19,
+      "notes_html": "      <p>She believes we all have it in us to want to help others and be generous. It may be though that we just aren’t sure how, or where, or with what organization.</p>",
+      "links": [
+        {
+          "text": "GenerosityPhilosophy.com",
+          "url": "https://generosityphilosophy.com/"
+        },
+        {
+          "text": "VolunteerMatch",
+          "url": "https://www.idealist.org/volunteermatch"
+        }
+      ]
     }
   ]
 }

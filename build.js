@@ -9,8 +9,6 @@ const DATA_PATH = path.join(ROOT, "episodes.json");
 const ASSETS = path.join(ROOT, "assets");
 const OUT = path.join(ROOT, "public");
 
-const DINK_PODCAST_URL = "http://www.dink-lifestyle-business.com/podcast/bentley-davis/";
-
 // WordPress page shortlinks found in HTTrack "Page has moved" stubs.
 // Contact and privacy/appreciate pages are not rebuilt; send people to About or home.
 const PAGE_SHORTLINKS = {
@@ -202,6 +200,55 @@ function paragraphs(text) {
     .join("\n");
 }
 
+function collectLinkUrls(ep) {
+  const urls = [];
+  const html = `${ep.intro_html || ""}${ep.notes_html || ""}`;
+  for (const match of html.matchAll(/\shref="(https:\/\/[^"]+)"/g)) {
+    urls.push(match[1]);
+  }
+  for (const link of ep.links || []) {
+    if (link && link.url) urls.push(link.url);
+    if (link && link.suffix_url) urls.push(link.suffix_url);
+  }
+  return urls;
+}
+
+function showLinkItem(link) {
+  const after = link.after ? esc(link.after) : "";
+  let suffix = "";
+  if (link.suffix_text && link.suffix_url) {
+    suffix = `<a href="${esc(link.suffix_url)}">${esc(link.suffix_text)}</a>`;
+  } else if (link.suffix_text) {
+    suffix = esc(link.suffix_text);
+  }
+  return `        <li><a href="${esc(link.url)}">${esc(link.text)}</a>${after}${suffix}</li>`;
+}
+
+function episodeContent(ep) {
+  const parts = [];
+  if (ep.intro_html) {
+    parts.push(ep.intro_html.replace(/\s+$/, ""));
+  } else if (ep.description) {
+    parts.push(paragraphs(ep.description));
+  }
+  if (ep.notes_html) {
+    parts.push(ep.notes_html.replace(/\s+$/, ""));
+  }
+  const links = (ep.links || []).filter((link) => link && link.text && link.url);
+  if (links.length) {
+    parts.push(`      <div class="show-links">
+        <h2>Links from the Show</h2>
+        <ul>
+${links.map(showLinkItem).join("\n")}
+        </ul>
+      </div>`);
+  }
+  if (!parts.length) return "";
+  return `      <div class="entry-content">
+${parts.join("\n")}
+      </div>`;
+}
+
 function homePage(site, episodes) {
   const listed = episodes
     .filter(isListed)
@@ -295,9 +342,7 @@ function episodePage(site, ep, prev, next) {
   if (mediaParts.length === 0) mediaParts.push(unavailableBlock());
   const media = mediaParts.join("\n");
   const date = formatDate(ep.pubDate);
-  const desc = ep.description
-    ? `      <div class="entry-content">\n${paragraphs(ep.description)}\n      </div>`
-    : "";
+  const desc = episodeContent(ep);
   const nav = [];
   if (prev) {
     nav.push(
@@ -333,8 +378,6 @@ ${desc}
 }
 
 function aboutPage(site) {
-  const dink = `      <p>Podcasts that interviewed me:</p>
-      <p><a href="${esc(DINK_PODCAST_URL)}">DINK LifeStyle Business</a></p>`;
   return layout({
     title: `About — ${site.name}`,
     current: "about",
@@ -346,7 +389,6 @@ function aboutPage(site) {
         </header>
         <div class="entry-content">
 ${paragraphs(site.intro)}
-${dink}
         </div>
       </article>
     </main>
@@ -751,6 +793,47 @@ h1, h2, h3, h4 {
   color: var(--link);
 }
 
+.entry-content h2 {
+  margin: 0 0 1rem;
+  font-size: 2.4rem;
+  line-height: 1.3em;
+}
+
+.entry-content blockquote {
+  margin: 0 0 1.5em;
+  padding: 0 0 0 1.2em;
+  border-left: 3px solid var(--card-border);
+}
+
+.entry-content blockquote p {
+  margin: 0;
+}
+
+.show-links {
+  margin: 2em 0 0;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--card-border);
+}
+
+.show-links h2 {
+  margin: 0 0 1rem;
+  font-family: "Lato", sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--heading);
+}
+
+.show-links ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.show-links li {
+  margin: 0 0 0.7em;
+  font-size: 2rem;
+  line-height: 1.5em;
+}
+
 .continue-reading {
   margin: 0;
   font-family: "Lato", sans-serif;
@@ -1076,6 +1159,11 @@ function main() {
       ids.add(ep.youtube_id);
     } else if (!ep.description) {
       throw new Error(`Episode ${ep.code} has no youtube_id and no description`);
+    }
+    for (const url of collectLinkUrls(ep)) {
+      if (!url.startsWith("https://")) {
+        throw new Error(`Episode ${ep.code} show-note URL must be https: ${url}`);
+      }
     }
     if (ep.audio_url) {
       if (!ep.audio_url.startsWith(`${site.audio_host}/episodes/${ep.code}.mp3`)) {
