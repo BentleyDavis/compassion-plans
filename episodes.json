@@ -30,7 +30,14 @@
       "audio_url": "https://audio.compassionplans.com/episodes/CP0001.mp3",
       "audio_bytes": 14211893,
       "duration_seconds": 591,
-      "episode_number": 1
+      "episode_number": 1,
+      "links": [
+        {
+          "before": "SettleIt.org, now continued as the updated project ",
+          "text": "Reason Tracker",
+          "url": "https://reasontracker.com/"
+        }
+      ]
     },
     {
       "code": "CP0002",

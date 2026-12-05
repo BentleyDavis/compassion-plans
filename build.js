@@ -214,6 +214,7 @@ function collectLinkUrls(ep) {
 }
 
 function showLinkItem(link) {
+  const before = link.before ? esc(link.before) : "";
   const after = link.after ? esc(link.after) : "";
   let suffix = "";
   if (link.suffix_text && link.suffix_url) {
@@ -221,7 +222,7 @@ function showLinkItem(link) {
   } else if (link.suffix_text) {
     suffix = esc(link.suffix_text);
   }
-  return `        <li><a href="${esc(link.url)}">${esc(link.text)}</a>${after}${suffix}</li>`;
+  return `        <li>${before}<a href="${esc(link.url)}">${esc(link.text)}</a>${after}${suffix}</li>`;
 }
 
 function episodeContent(ep) {
