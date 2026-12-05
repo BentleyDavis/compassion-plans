@@ -159,6 +159,7 @@ function layout({ title, body, extraHead = "", current = "" }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>${esc(title)}</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400italic,700,900,900italic%7CPT+Serif:400,700,400italic,700italic">
   <link rel="stylesheet" href="/styles.css">
@@ -381,8 +382,66 @@ function styles() {
 
 * { box-sizing: border-box; }
 
+:root {
+  color-scheme: light dark;
+  --page-bg: #f6f3e9;
+  --grid-minor: #c5d8ee;
+  --grid-major: #9ebbd8;
+  --grid-size: 20px;
+  --grid-major-size: 100px;
+  --text: #404040;
+  --heading: #000;
+  --link: #002e7c;
+  --link-hover: #002e7c;
+  --card-bg: #fffdf7;
+  --card-border: var(--grid-major);
+  --header-bg: #fff;
+  --title-box-bg: hsla(0, 0%, 100%, 0.7);
+  --title-box-border: hsla(0, 0%, 100%, 0.3);
+  --brand: #002e7c;
+  --nav-bg: #313131;
+  --nav-text: #fff;
+  --nav-hover: #4d4d4d;
+  --nav-current-bg: #fff;
+  --nav-current-text: #313131;
+  --meta: #666;
+  --thumb-bg: transparent;
+  --footer-bg: #fffdf7;
+  --footer-text: #333;
+  --video-bg: #000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0a3a6b;
+    --grid-minor: rgba(170, 230, 255, 0.28);
+    --grid-major: rgba(210, 245, 255, 0.5);
+    --text: #e7f4ff;
+    --heading: #f5fbff;
+    --link: #9ad8ff;
+    --link-hover: #c8ecff;
+    --card-bg: #0c4780;
+    --card-border: var(--grid-major);
+    --header-bg: #fff;
+    --title-box-bg: hsla(0, 0%, 100%, 0.7);
+    --title-box-border: hsla(0, 0%, 100%, 0.3);
+    --brand: #002e7c;
+    --nav-bg: #313131;
+    --nav-text: #fff;
+    --nav-hover: #4d4d4d;
+    --nav-current-bg: #fff;
+    --nav-current-text: #313131;
+    --meta: #9ec0d8;
+    --thumb-bg: transparent;
+    --footer-bg: #08325c;
+    --footer-text: #d5ecf8;
+    --video-bg: #000;
+  }
+}
+
 html {
   font-size: 62.5%;
+  color-scheme: light dark;
 }
 
 body {
@@ -390,26 +449,38 @@ body {
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background: #b2b2b2 url("/images/pattern.svg") repeat top left;
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--grid-major-size) var(--grid-major-size),
+    var(--grid-major-size) var(--grid-major-size),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+  background-position: top left;
   font-size: 1.8rem;
   font-family: "PT Serif", serif;
   line-height: 1.5;
-  color: #404040;
+  color: var(--text);
 }
 
 a {
-  color: #002e7c;
+  color: var(--link);
   text-decoration: none;
 }
 
 a:hover, a:focus {
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
 h1, h2, h3, h4 {
   font-family: "Lato", sans-serif;
   font-weight: 900;
-  color: #000;
+  color: var(--heading);
   word-break: break-word;
 }
 
@@ -420,7 +491,7 @@ h1, h2, h3, h4 {
 .site-branding {
   padding: 6rem 0;
   text-align: center;
-  background-color: #fff;
+  background-color: var(--header-bg);
 }
 
 .header-background-image {
@@ -435,8 +506,8 @@ h1, h2, h3, h4 {
   max-width: 75%;
   padding: 4rem;
   margin: 0 auto;
-  border: solid 1px hsla(0, 0%, 100%, 0.3);
-  background: hsla(0, 0%, 100%, 0.7);
+  border: solid 1px var(--title-box-border);
+  background: var(--title-box-bg);
 }
 
 .site-title {
@@ -450,8 +521,13 @@ h1, h2, h3, h4 {
 }
 
 .site-title a {
-  color: #002e7c;
+  color: var(--brand);
   text-decoration: none;
+}
+
+.site-title a:hover,
+.site-title a:focus {
+  color: var(--brand);
 }
 
 .site-description {
@@ -459,7 +535,7 @@ h1, h2, h3, h4 {
   font-family: "Lato", sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  color: #002e7c;
+  color: var(--brand);
 }
 
 .main-navigation {
@@ -468,7 +544,7 @@ h1, h2, h3, h4 {
   clear: both;
   font-family: "Lato", sans-serif;
   text-transform: uppercase;
-  background: #313131;
+  background: var(--nav-bg);
 }
 
 .main-navigation ul {
@@ -486,19 +562,20 @@ h1, h2, h3, h4 {
   padding: 1.3em 1em;
   font-size: 1.4rem;
   line-height: 1.3em;
-  color: #fff;
+  color: var(--nav-text);
   text-decoration: none;
 }
 
 .main-navigation a:hover,
 .main-navigation a:focus {
-  background: #4d4d4d;
+  color: var(--nav-text);
+  background: var(--nav-hover);
   text-decoration: none;
 }
 
 .main-navigation .current-menu-item > a {
-  color: #313131;
-  background: #fff;
+  color: var(--nav-current-text);
+  background: var(--nav-current-bg);
 }
 
 .main-navigation::after {
@@ -513,7 +590,7 @@ h1, h2, h3, h4 {
 }
 
 .site-content.single {
-  background: #fff;
+  background: transparent;
 }
 
 .site-main {
@@ -527,7 +604,8 @@ h1, h2, h3, h4 {
   max-width: 78rem;
   margin: 0 auto 2em;
   padding: 2em 4rem;
-  background: #fff;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
 }
 
 .front-index-thumbnail,
@@ -535,7 +613,9 @@ h1, h2, h3, h4 {
   display: block;
   max-width: 78rem;
   margin: 0 auto;
-  background: #b2b2b2;
+  background: var(--thumb-bg);
+  border: 1px solid var(--card-border);
+  border-bottom: 0;
 }
 
 .front-index-thumbnail img,
@@ -550,6 +630,7 @@ h1, h2, h3, h4 {
 
 .index-box.has-thumbnail {
   margin-top: 0;
+  border-top: 0;
 }
 
 .page-title,
@@ -558,24 +639,24 @@ h1, h2, h3, h4 {
   font-weight: 900;
   font-size: 4rem;
   line-height: 1.3em;
-  color: #000;
+  color: var(--heading);
 }
 
 .entry-title a {
-  color: #000;
+  color: var(--heading);
   text-decoration: none;
 }
 
 .entry-title a:hover,
 .entry-title a:focus {
-  color: #002e7c;
+  color: var(--link);
   text-decoration: none;
 }
 
 .entry-meta {
   margin: 0 0 1.5em;
   font-size: 1.6rem;
-  color: #666;
+  color: var(--meta);
 }
 
 .entry-content p {
@@ -585,8 +666,13 @@ h1, h2, h3, h4 {
 }
 
 .entry-content a {
-  color: #000;
+  color: var(--heading);
   text-decoration: underline;
+}
+
+.entry-content a:hover,
+.entry-content a:focus {
+  color: var(--link);
 }
 
 .continue-reading {
@@ -598,7 +684,12 @@ h1, h2, h3, h4 {
 }
 
 .continue-reading a {
-  color: #000;
+  color: var(--heading);
+}
+
+.continue-reading a:hover,
+.continue-reading a:focus {
+  color: var(--link);
 }
 
 .video {
@@ -606,7 +697,7 @@ h1, h2, h3, h4 {
   width: 100%;
   margin: 0 0 2em;
   aspect-ratio: 16 / 9;
-  background: #000;
+  background: var(--video-bg);
 }
 
 .video iframe {
@@ -641,12 +732,13 @@ h1, h2, h3, h4 {
   font-family: "Lato", sans-serif;
   font-size: 1.4rem;
   text-align: center;
-  color: #333;
-  background: #d9d9d9;
+  color: var(--footer-text);
+  background: var(--footer-bg);
+  border-top: 1px solid var(--card-border);
 }
 
 .site-footer a {
-  color: #002e7c;
+  color: var(--link);
 }
 
 @media screen and (max-width: 900px) {
@@ -840,7 +932,6 @@ function copyAssets() {
   const dest = path.join(OUT, "images");
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(path.join(ASSETS, "header.png"), path.join(dest, "header.png"));
-  fs.copyFileSync(path.join(ASSETS, "pattern.svg"), path.join(dest, "pattern.svg"));
   const epSrc = path.join(ASSETS, "episodes");
   const epDest = path.join(dest, "episodes");
   fs.mkdirSync(epDest, { recursive: true });
