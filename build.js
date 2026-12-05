@@ -227,17 +227,13 @@ function redirects(episodes) {
     "/feed  /feed.xml  200",
     "",
     "# WordPress shortlinks (/?p=<id>) rewrite to the episode page.",
+    "# Query params go between the from-path and the to-path in _redirects.",
     "# force (!) is required because / and /index.html already exist.",
   ];
   for (const ep of episodes) {
-    const dest = episodePath(ep.slug);
-    lines.push(`/  ${dest}  200!  p=${ep.post_id}`);
-    lines.push(`/index.html  ${dest}  200!  p=${ep.post_id}`);
-  }
-  lines.push("");
-  lines.push("# Serve /blog/<slug> as 200 (same page as the trailing-slash URL).");
-  for (const ep of episodes) {
-    lines.push(`/blog/${ep.slug}  /blog/${ep.slug}/index.html  200`);
+    const dest = `/blog/${ep.slug}/index.html`;
+    lines.push(`/ p=${ep.post_id}  ${dest}  200!`);
+    lines.push(`/index.html p=${ep.post_id}  ${dest}  200!`);
   }
   lines.push("");
   lines.push("# Convenience: /blog used to be a directory listing, not an episode.");
@@ -314,9 +310,9 @@ function main() {
       next = listed[i + 1];
     }
     const html = episodePage(site, ep, prev, next);
+    // Only /blog/<slug>/index.html. A sibling /blog/<slug>.html makes Netlify
+    // Pretty URLs 301 the canonical trailing-slash URL to the no-slash path.
     write(path.join(OUT, "blog", ep.slug, "index.html"), html);
-    // Also write /blog/<slug>.html so a static server can 200 the no-slash path.
-    write(path.join(OUT, "blog", `${ep.slug}.html`), html);
   });
 
   console.log(

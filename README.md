@@ -76,7 +76,9 @@ node build.js
 npx --yes serve public
 ```
 
-`npx serve` will show `/blog/<slug>/` and `/blog/<slug>.html`, and the RSS file at `/feed.xml`. The old feed paths (`/feed/podcast/`, `/feed/`, and the no-slash variants) and WordPress shortlinks (`/?p=<id>`) are declared in `public/_redirects` and only take effect on Netlify, where those feed URLs are also served as `application/rss+xml; charset=utf-8`.
+`npx serve` will show `/blog/<slug>/` and the RSS file at `/feed.xml`. The old feed paths (`/feed/podcast/`, `/feed/`, and the no-slash variants) and WordPress shortlinks (`/?p=<id>`) are declared in `public/_redirects` and only take effect on Netlify, where those feed URLs are also served as `application/rss+xml; charset=utf-8`.
+
+On Netlify, the canonical episode URL is `/blog/<slug>/` (HTTP 200). A request without the trailing slash is 301-redirected to the slash URL by Netlify Pretty URLs, which is the same behavior the old WordPress site used. Netlify normalizes trailing slashes before redirect rules run, so both forms cannot be served as 200.
 
 ## Deploy
 
