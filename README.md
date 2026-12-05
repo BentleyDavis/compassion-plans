@@ -1,6 +1,6 @@
 # Compassion Plans
 
-A small static site for [compassionplans.com](https://compassionplans.com). Each old episode URL shows the matching YouTube video.
+A small static site for [compassionplans.com](https://compassionplans.com). Each old episode URL shows the matching YouTube video. Listed episodes also appear in an RSS feed whose item links point at YouTube.
 
 There is no framework. Episode data lives in `episodes.json`, and `build.js` writes HTML into `public/`.
 
@@ -20,12 +20,17 @@ Keep the `episodes` array in episode order (oldest first). Then run `node build.
      "slug": "short-url-slug",
      "youtube_id": "xxxxxxxxxxx",
      "listed": true,
-     "post_id": "1234"
+     "post_id": "1234",
+     "guid": "http://compassionplans.com/?p=1234",
+     "pubDate": "Thu, 01 Jan 2015 06:00:00 +0000",
+     "description": "Plain-text description for the RSS feed."
    }
    ```
 
    - `slug` is the path after `/blog/`. For an existing episode, use the original WordPress slug so the old URL keeps working.
    - `post_id` is the old WordPress post ID, used for `/?p=1234` shortlinks. `build.js` requires it; use a unique placeholder only if the episode never had a WordPress page.
+   - `guid` and `pubDate` should match the original feed when the episode already existed, so subscribers do not see a duplicate. For a new episode, use a stable unique guid and the real publication date.
+   - `description` is used in the RSS item, not on the episode page.
 
 3. Check the new page at `/blog/<slug>/` and the shortlink rule for `/?p=<post_id>` in `public/_redirects`.
 
@@ -43,11 +48,13 @@ If there is no video yet, still add a page at the old URL, but keep it off the h
   "youtube_id": null,
   "listed": false,
   "post_id": "1234",
+  "guid": "http://compassionplans.com/?p=1234",
+  "pubDate": "Thu, 02 Oct 2014 06:00:09 +0000",
   "description": "Plain-text description from the old feed or site."
 }
 ```
 
-The generated page shows the title, a “Not available” notice, the description, and a link home.
+The generated page shows the title, a “Not available” notice, the description, and a link home. Unlisted episodes are left out of the RSS feed.
 
 ### Switch an unlisted episode on later
 
@@ -55,10 +62,12 @@ When a YouTube video exists for an unlisted episode:
 
 1. Set `youtube_id` to the video ID.
 2. Set `listed` to `true`.
-3. You can leave or remove `description`; it is not shown on pages that have a video.
+3. Keep `description`, `guid`, and `pubDate`. The description is used in the RSS feed, not on the episode page.
 4. Run `node build.js`.
 
 The episode will then appear on the home page, in previous/next navigation, and with the embedded video at the same old URL.
+
+It will also be added to the RSS feed at `/feed/podcast/` (and `/feed/`), with the item link pointing at the YouTube watch URL and the original WordPress guid preserved so existing subscribers do not see a duplicate.
 
 ## Local preview
 
@@ -67,7 +76,7 @@ node build.js
 npx --yes serve public
 ```
 
-`npx serve` will show `/blog/<slug>/` and `/blog/<slug>.html`. WordPress shortlinks (`/?p=<id>`) are declared in `public/_redirects` and only take effect on Netlify.
+`npx serve` will show `/blog/<slug>/` and `/blog/<slug>.html`, and the RSS file at `/feed.xml`. The old feed paths (`/feed/podcast/`, `/feed/`, and the no-slash variants) and WordPress shortlinks (`/?p=<id>`) are declared in `public/_redirects` and only take effect on Netlify, where those feed URLs are also served as `application/rss+xml; charset=utf-8`.
 
 ## Deploy
 

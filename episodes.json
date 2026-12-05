@@ -1,7 +1,10 @@
 {
   "site": {
     "name": "Compassion Plans",
-    "channel": "https://www.youtube.com/@Compassionplans"
+    "channel": "https://www.youtube.com/@Compassionplans",
+    "url": "https://compassionplans.com/",
+    "description": "inspiration and tactics to save the world",
+    "feed_path": "/feed/podcast/"
   },
   "episodes": [
     {
@@ -10,7 +13,10 @@
       "slug": "1-why-compassion-plans-with-bentley-davis",
       "youtube_id": "8OKLvlf37lQ",
       "post_id": "1371",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=1371",
+      "pubDate": "Fri, 27 Jun 2014 11:00:50 +0000",
+      "description": "In the first episode I will share with you the reason for the show and the questions I will ask the future guests and I will answer them just to be fair."
     },
     {
       "code": "CP0002",
@@ -18,7 +24,10 @@
       "slug": "running-over-the-debt-monster-james-kinson-cashcarconvert",
       "youtube_id": "eB9fRcQjA_g",
       "post_id": "551",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=551",
+      "pubDate": "Thu, 03 Jul 2014 09:00:23 +0000",
+      "description": "How much better could you focus on making the world a better place if you didn't have a car payment holding you back financially?"
     },
     {
       "code": "CP0003",
@@ -26,7 +35,10 @@
       "slug": "3-empowering-other-people-ellory-wells",
       "youtube_id": "d6Nh7m8eMhY",
       "post_id": "861",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=861",
+      "pubDate": "Thu, 10 Jul 2014 09:00:24 +0000",
+      "description": "Ellory Wells empowers an equips people to step out and follow their passion."
     },
     {
       "code": "CP0004",
@@ -34,7 +46,10 @@
       "slug": "4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org",
       "youtube_id": "cS8EEdd3yrY",
       "post_id": "1161",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=1161",
+      "pubDate": "Thu, 17 Jul 2014 09:00:11 +0000",
+      "description": "Steven set out to solve complex issues like the Middle East peace crisis. He built a website Agreedis.org that allows people of different groups to come together and sort through complex issues and discover that they are not so different after all. Find out how he did it."
     },
     {
       "code": "Q0001",
@@ -43,7 +58,9 @@
       "youtube_id": null,
       "listed": false,
       "post_id": "1821",
-      "description": "Rachel Rofé was moving to Vegas and saw several homeless people suffering in the Vegas heat. Did she decide to not move to Vegas or did she find a way to help?"
+      "description": "Rachel Rofé was moving to Vegas and saw several homeless people suffering in the Vegas heat. Did she decide to not move to Vegas or did she find a way to help?",
+      "guid": "http://compassionplans.com/?p=1821",
+      "pubDate": "Sun, 20 Jul 2014 16:00:47 +0000"
     },
     {
       "code": "CP0005",
@@ -51,7 +68,10 @@
       "slug": "5-marketing-is-compassion-tad-hargrave-marketingforhippies-com",
       "youtube_id": "_UJW3TwxL2I",
       "post_id": "1191",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=1191",
+      "pubDate": "Thu, 24 Jul 2014 09:00:50 +0000",
+      "description": "Tad discuss why marketing is harder for socially responsible businesses and how to get people excited about what you are doing with a good conscience."
     },
     {
       "code": "Q0002",
@@ -60,7 +80,9 @@
       "youtube_id": null,
       "listed": false,
       "post_id": "2011",
-      "description": "Esther day is August 3rd and is a celebration of love, specifically non-romantic love. To celebrate Esther day your don'y buy anything or send a manufactured card. You celebrate Esther day by saying \"I love you \" to someone you don't usually say it to. like a relative or friend."
+      "description": "Esther day is August 3rd and is a celebration of love, specifically non-romantic love. To celebrate Esther day your don'y buy anything or send a manufactured card. You celebrate Esther day by saying \"I love you \" to someone you don't usually say it to. like a relative or friend.",
+      "guid": "http://compassionplans.com/?p=2011",
+      "pubDate": "Tue, 29 Jul 2014 15:02:25 +0000"
     },
     {
       "code": "CP0006",
@@ -68,7 +90,10 @@
       "slug": "forgiving-bullies-melissa-wilson-thegrassgetsgreener-com",
       "youtube_id": "Zu-bUdQNAmQ",
       "post_id": "1901",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=1901",
+      "pubDate": "Thu, 31 Jul 2014 11:00:53 +0000",
+      "description": "Melissa takes us through being bullied for two years and how she worked through the aftermath. This inspired her to start a blog helping others recover from bullying."
     },
     {
       "code": "CP0007",
@@ -76,7 +101,10 @@
       "slug": "battling-misinformation-shane-greenup-rbutr",
       "youtube_id": "n0aWrozDsAY",
       "post_id": "2141",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2141",
+      "pubDate": "Thu, 07 Aug 2014 06:00:08 +0000",
+      "description": "Shane is saving the world with over 20,000 people using his tool to combat misinformation on the internet. Rbutr.com will tell you if the website you are on has been rebutted by another web page so you can get the whole context."
     },
     {
       "code": "CP0008",
@@ -84,7 +112,10 @@
       "slug": "easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy",
       "youtube_id": "Vj5qPkDFp0E",
       "post_id": "2341",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2341",
+      "pubDate": "Thu, 14 Aug 2014 06:00:02 +0000",
+      "description": "Rachel Dewell is helping women with Hyperemesis Gravidarum which is severe nausea and vomiting during pregnancy. Hear her story and how she helps others."
     },
     {
       "code": "CP0009",
@@ -92,7 +123,10 @@
       "slug": "suicidal-thoughts-with-timothy-lawson-of-one2manyproject",
       "youtube_id": "aEtKQCmevos",
       "post_id": "2441",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2441",
+      "pubDate": "Thu, 21 Aug 2014 06:00:23 +0000",
+      "description": "Tim Lawson was inspired to start the 1, 2, Many Project after seeing media coverage of the epidemic of veteran suicide concentrate on the statistics rather than the human beings caught inside the crisis. As a veteran and a survivor of suicidal behavior, Tim wanted to change the conversation to engage the broader community in proactive solutions. The overarching conclusion from his interviews with survivors, friends and family who have lost loved ones to suicide, and medical professionals is that through empathy, mentorship, and repurposing, we can help each other."
     },
     {
       "code": "CP0010",
@@ -100,7 +134,10 @@
       "slug": "saving-third-world-gavin-nicole-welch",
       "youtube_id": "MTNHbRPYFdY",
       "post_id": "2671",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2671",
+      "pubDate": "Thu, 28 Aug 2014 06:00:24 +0000",
+      "description": "Gavin and Nicole Welch started a non-profit and lived in Honduras for four years including helping young men out of gangs. Find out how they got started and survived helping others."
     },
     {
       "code": "CP0011",
@@ -108,7 +145,10 @@
       "slug": "empowering-citizens-tom-felipe-poplus",
       "youtube_id": "wlUwDGVddq0",
       "post_id": "2731",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2731",
+      "pubDate": "Thu, 04 Sep 2014 06:00:23 +0000",
+      "description": "Organisations all over the world are holding governments accountable, challenging corruption, and demanding the right to transparency, and they are using digital technologies to do so.\nWhy should every organisation have to write their software from scratch? By sharing code, we can make things quicker and easier, freeing up time for the important things."
     },
     {
       "code": "CP0012",
@@ -116,7 +156,10 @@
       "slug": "easing-childrens-pain-david-rose-togiveasmile",
       "youtube_id": "QGy2tW8OioE",
       "post_id": "2921",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=2921",
+      "pubDate": "Thu, 11 Sep 2014 06:00:16 +0000",
+      "description": "In 2003 David Rose was involved in a near fatal hit-and-run car accident. Over the next few years he was in and out of hospitals, endured multiple surgeries and countless doctor visits. Instead of succumbing to despair he decided to bring hope and encouragement to children & their families especially when they need medical care. He formed To Give a Smile, a non profit to assist families in the US hospitals and to provide medical opportunities internationally."
     },
     {
       "code": "CP0013",
@@ -124,7 +167,10 @@
       "slug": "saving-future-education-shawn-scott-schoolboard",
       "youtube_id": "Auq-VKoimEE",
       "post_id": "3151",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=3151",
+      "pubDate": "Thu, 18 Sep 2014 06:00:47 +0000",
+      "description": "Shawn Scott decided to donate his time to help some local kids learn to code. He also is starting a business to unite parents, teachers and students for success. Find out how Shawn finds the time and inspiration to save our future by investing in education."
     },
     {
       "code": "CP0014",
@@ -132,7 +178,10 @@
       "slug": "how-to-disrupt-compassionately-evo-terra-bigbounce",
       "youtube_id": "qmXJBeGMBZo",
       "post_id": "3451",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=3451",
+      "pubDate": "Thu, 25 Sep 2014 06:00:08 +0000",
+      "description": "Evo Terra is the Chief Disruption Officer at Big Bounce. He tells us how to know if we are disruptive and walk us analyzes 3 examples of compassionate businesses and how they can be increase their impact."
     },
     {
       "code": "CP0015",
@@ -141,7 +190,9 @@
       "youtube_id": null,
       "listed": false,
       "post_id": "3521",
-      "description": "J V shares with us how we can find and focus our compassion by consciously exploring our passion, abilities and our society."
+      "description": "J V shares with us how we can find and focus our compassion by consciously exploring our passion, abilities and our society.",
+      "guid": "http://compassionplans.com/?p=3521",
+      "pubDate": "Thu, 02 Oct 2014 06:00:09 +0000"
     },
     {
       "code": "CP0016",
@@ -149,7 +200,10 @@
       "slug": "inspiring-world-robert-neely-inspiremore",
       "youtube_id": "-2ZIty1fe5U",
       "post_id": "3601",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=3601",
+      "pubDate": "Thu, 09 Oct 2014 06:00:39 +0000",
+      "description": "The passion and purpose of InspireMore is to inspire people to live a more vibrant, fulfilled life than ever before.\n\nRobert tells us the journey of finding a way to inspire people to live fulfilled lives and give us some strategies and tools to do the same."
     },
     {
       "code": "CP0017",
@@ -157,7 +211,10 @@
       "slug": "collaboration-saves-day-lucas-cioffi-qiqochat",
       "youtube_id": "qLE-fShsol8",
       "post_id": "3671",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=3671",
+      "pubDate": "Thu, 16 Oct 2014 06:00:04 +0000",
+      "description": "Lucas Cioffi is the founder of QiqoChat. He is an Iraq War veteran turned software developer. While serving for three years on the board of a national non-profit with 1700 members, he saw the potential for new tools to make sharing knowledge more fun & efficient."
     },
     {
       "code": "CP0018",
@@ -165,7 +222,10 @@
       "slug": "improv-builds-compassion-gary-ware-breakthrough-cocktail",
       "youtube_id": "c878gXywhME",
       "post_id": "3751",
-      "listed": true
+      "listed": true,
+      "guid": "http://compassionplans.com/?p=3751",
+      "pubDate": "Thu, 23 Oct 2014 06:00:59 +0000",
+      "description": "Find out how improv can increase your ability for compassion and help you live a more fulfilled life. Gary Ware empowers professionals to achieve their goals, and live a happy fulfilled life. Part of that skill comes from his passion for improvisation."
     },
     {
       "code": "CP0019",
@@ -174,7 +234,9 @@
       "youtube_id": null,
       "listed": false,
       "post_id": "3801",
-      "description": "Kim Trumbo is the host of the Generosity Philosophy podcast. It is her life mission to share stories of generosity to inspire people to get involved to help others!"
+      "description": "Kim Trumbo is the host of the Generosity Philosophy podcast. It is her life mission to share stories of generosity to inspire people to get involved to help others!",
+      "guid": "http://compassionplans.com/?p=3801",
+      "pubDate": "Thu, 30 Oct 2014 06:00:48 +0000"
     }
   ]
 }
