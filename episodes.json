@@ -4,7 +4,9 @@
     "channel": "https://www.youtube.com/@Compassionplans",
     "url": "https://compassionplans.com/",
     "description": "inspiration and tactics to save the world",
-    "feed_path": "/feed/podcast/"
+    "feed_path": "/feed/podcast/",
+    "tagline": "inspiration and tactics to save the world",
+    "intro": "I interview compassionate people that are making a difference in the world by helping other people. We will provide you with inspirational stories and actionable steps to make the world a better place. Some of them make a decent living while for others it is just a hobby. I ask them specifically how they got started, what lessons they have learned, and what they would tell someone trying something similar.\n\nJoin us in improving the society we live in."
   },
   "episodes": [
     {
