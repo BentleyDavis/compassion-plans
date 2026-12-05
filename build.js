@@ -166,7 +166,11 @@ function layout({ title, body, extraHead = "", current = "" }) {
 ${extraHead}</head>
 <body>
   <header id="masthead" class="site-header" role="banner">
-    <div class="site-branding header-background-image">
+    <div class="site-branding">
+      <picture class="header-art">
+        <source srcset="/images/header-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/images/header.png" alt="" width="1280" height="300">
+      </picture>
       <div class="title-box">
         <p class="site-title"><a href="/" rel="home">${esc("Compassion Plans")}</a></p>
         <p class="site-description">${esc("inspiration and tactics to save the world")}</p>
@@ -395,7 +399,6 @@ function styles() {
   --link-hover: #002e7c;
   --card-bg: #fffdf7;
   --card-border: var(--grid-major);
-  --header-bg: #fff;
   --title-box-bg: hsla(0, 0%, 100%, 0.7);
   --title-box-border: hsla(0, 0%, 100%, 0.3);
   --brand: #002e7c;
@@ -422,10 +425,9 @@ function styles() {
     --link-hover: #c8ecff;
     --card-bg: #0c4780;
     --card-border: var(--grid-major);
-    --header-bg: #fff;
-    --title-box-bg: hsla(0, 0%, 100%, 0.7);
-    --title-box-border: hsla(0, 0%, 100%, 0.3);
-    --brand: #002e7c;
+    --title-box-bg: rgba(8, 32, 64, 0.72);
+    --title-box-border: rgba(210, 245, 255, 0.35);
+    --brand: #e8f4ff;
     --nav-bg: #313131;
     --nav-text: #fff;
     --nav-hover: #4d4d4d;
@@ -489,19 +491,30 @@ h1, h2, h3, h4 {
 }
 
 .site-branding {
+  position: relative;
   padding: 6rem 0;
   text-align: center;
-  background-color: var(--header-bg);
+  overflow: hidden;
 }
 
-.header-background-image {
-  background-image: url("/images/header.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+.header-art,
+.header-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.header-art img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
 }
 
 .title-box {
+  position: relative;
+  z-index: 1;
   width: 600px;
   max-width: 75%;
   padding: 4rem;
@@ -746,8 +759,8 @@ h1, h2, h3, h4 {
     padding: 0;
   }
 
-  .header-background-image {
-    background-position: left center;
+  .header-art img {
+    object-position: left center;
   }
 
   .title-box {
@@ -932,6 +945,7 @@ function copyAssets() {
   const dest = path.join(OUT, "images");
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(path.join(ASSETS, "header.png"), path.join(dest, "header.png"));
+  fs.copyFileSync(path.join(ASSETS, "header-dark.png"), path.join(dest, "header-dark.png"));
   const epSrc = path.join(ASSETS, "episodes");
   const epDest = path.join(dest, "episodes");
   fs.mkdirSync(epDest, { recursive: true });
