@@ -162,6 +162,11 @@ function layout({ title, body, extraHead = "", current = "" }) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:100,300,400,400italic,700,900,900italic%7CPT+Serif:400,700,400italic,700italic">
   <link rel="stylesheet" href="/styles.css">
   <link rel="alternate" type="application/rss+xml" title="Compassion Plans" href="/feed/podcast/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 ${extraHead}</head>
 <body>
   <header id="masthead" class="site-header" role="banner">
@@ -1124,6 +1129,35 @@ function copyAssets() {
   for (const name of fs.readdirSync(epSrc)) {
     fs.copyFileSync(path.join(epSrc, name), path.join(epDest, name));
   }
+  const iconDir = path.join(ASSETS, "icons");
+  for (const name of [
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-32x32.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+  ]) {
+    const src = path.join(iconDir, name);
+    if (!fs.existsSync(src)) throw new Error(`Missing icon asset: ${src}`);
+    fs.copyFileSync(src, path.join(OUT, name));
+  }
+}
+
+function webManifest(site) {
+  return `${JSON.stringify({
+    name: site.name,
+    short_name: site.name,
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    theme_color: "#002E7C",
+    background_color: "#ffffff",
+    display: "browser",
+    start_url: "/",
+  }, null, 2)}
+`;
 }
 
 function main() {
@@ -1197,6 +1231,7 @@ function main() {
   write(path.join(OUT, "404.html"), notFoundPage(site));
   write(path.join(OUT, "feed.xml"), rssFeed(site, episodes));
   write(path.join(OUT, "_redirects"), redirects(episodes));
+  write(path.join(OUT, "site.webmanifest"), webManifest(site));
   copyAssets();
 
   episodes.forEach((ep) => {
