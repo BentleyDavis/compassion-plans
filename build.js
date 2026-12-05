@@ -250,6 +250,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: #b2b2b2 url("/images/pattern.svg") repeat top left;
   font-size: 1.8rem;
@@ -369,6 +372,7 @@ h1, h2, h3, h4 {
 }
 
 .site-content {
+  flex: 1 0 auto;
   padding-bottom: 4em;
 }
 
