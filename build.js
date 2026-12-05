@@ -408,7 +408,7 @@ function styles() {
   --nav-current-bg: #fff;
   --nav-current-text: #313131;
   --meta: #666;
-  --thumb-bg: transparent;
+  --thumb-bg: var(--card-bg);
   --footer-bg: #fffdf7;
   --footer-text: #333;
   --video-bg: #000;
@@ -434,7 +434,6 @@ function styles() {
     --nav-current-bg: #fff;
     --nav-current-text: #313131;
     --meta: #9ec0d8;
-    --thumb-bg: transparent;
     --footer-bg: #08325c;
     --footer-text: #d5ecf8;
     --video-bg: #000;
@@ -639,6 +638,7 @@ h1, h2, h3, h4 {
   max-height: 25rem;
   object-fit: contain;
   object-position: center top;
+  background: var(--thumb-bg);
 }
 
 .index-box.has-thumbnail {
