@@ -1,0 +1,180 @@
+{
+  "site": {
+    "name": "Compassion Plans",
+    "channel": "https://www.youtube.com/@Compassionplans"
+  },
+  "episodes": [
+    {
+      "code": "CP0001",
+      "title": "1: Why Compassion Plans with Bentley Davis",
+      "slug": "1-why-compassion-plans-with-bentley-davis",
+      "youtube_id": "8OKLvlf37lQ",
+      "post_id": "1371",
+      "listed": true
+    },
+    {
+      "code": "CP0002",
+      "title": "2: Running Over The Debt Monster with James Kinson of CashCarConvert.com",
+      "slug": "running-over-the-debt-monster-james-kinson-cashcarconvert",
+      "youtube_id": "eB9fRcQjA_g",
+      "post_id": "551",
+      "listed": true
+    },
+    {
+      "code": "CP0003",
+      "title": "3: Empowering Other People with Ellory Wells",
+      "slug": "3-empowering-other-people-ellory-wells",
+      "youtube_id": "d6Nh7m8eMhY",
+      "post_id": "861",
+      "listed": true
+    },
+    {
+      "code": "CP0004",
+      "title": "4: Peace in the Middle East and on your Street with Steven Rubenstein of Agreedis.org",
+      "slug": "4-peace-in-the-middle-east-and-on-your-street-steven-rubenstein-of-agreedis-org",
+      "youtube_id": "cS8EEdd3yrY",
+      "post_id": "1161",
+      "listed": true
+    },
+    {
+      "code": "Q0001",
+      "title": "Quickie: Compassion Moves to Vegas – Rachel Rofé",
+      "slug": "quickie-compassion-moves-vegas-rachel-rofe",
+      "youtube_id": null,
+      "listed": false,
+      "post_id": "1821",
+      "description": "Rachel Rofé was moving to Vegas and saw several homeless people suffering in the Vegas heat. Did she decide to not move to Vegas or did she find a way to help?"
+    },
+    {
+      "code": "CP0005",
+      "title": "5: Marketing is Compassion with Tad Hargrave of MarketingForHippies.com",
+      "slug": "5-marketing-is-compassion-tad-hargrave-marketingforhippies-com",
+      "youtube_id": "_UJW3TwxL2I",
+      "post_id": "1191",
+      "listed": true
+    },
+    {
+      "code": "Q0002",
+      "title": "Quickie: Unromantic Love – Esther Day August 3rd TFIOS",
+      "slug": "unromantic-love-esther-day-august-3rd-tfios",
+      "youtube_id": null,
+      "listed": false,
+      "post_id": "2011",
+      "description": "Esther day is August 3rd and is a celebration of love, specifically non-romantic love. To celebrate Esther day your don'y buy anything or send a manufactured card. You celebrate Esther day by saying \"I love you \" to someone you don't usually say it to. like a relative or friend."
+    },
+    {
+      "code": "CP0006",
+      "title": "6: Forgiving Bullies with Melissa Wilson of TheGrassGetsGreener.com",
+      "slug": "forgiving-bullies-melissa-wilson-thegrassgetsgreener-com",
+      "youtube_id": "Zu-bUdQNAmQ",
+      "post_id": "1901",
+      "listed": true
+    },
+    {
+      "code": "CP0007",
+      "title": "7: Battling Misinformation with Shane Greenup of rbutr",
+      "slug": "battling-misinformation-shane-greenup-rbutr",
+      "youtube_id": "n0aWrozDsAY",
+      "post_id": "2141",
+      "listed": true
+    },
+    {
+      "code": "CP0008",
+      "title": "8: Easing Difficult Pregnancies with Rachel Dewell of Hyper G Pregnancy",
+      "slug": "easing-difficult-pregnancies-rachel-dewell-hyper-g-pregnancy",
+      "youtube_id": "Vj5qPkDFp0E",
+      "post_id": "2341",
+      "listed": true
+    },
+    {
+      "code": "CP0009",
+      "title": "9: Suicidal Thoughts with Timothy Lawson of One2ManyProject",
+      "slug": "suicidal-thoughts-with-timothy-lawson-of-one2manyproject",
+      "youtube_id": "aEtKQCmevos",
+      "post_id": "2441",
+      "listed": true
+    },
+    {
+      "code": "CP0010",
+      "title": "Saving the Third World with Gavin and Nicole Welch",
+      "slug": "saving-third-world-gavin-nicole-welch",
+      "youtube_id": "MTNHbRPYFdY",
+      "post_id": "2671",
+      "listed": true
+    },
+    {
+      "code": "CP0011",
+      "title": "Empowering Citizens with Tom and Felipe from Poplus",
+      "slug": "empowering-citizens-tom-felipe-poplus",
+      "youtube_id": "wlUwDGVddq0",
+      "post_id": "2731",
+      "listed": true
+    },
+    {
+      "code": "CP0012",
+      "title": "Easing Childrens Pain with David Rose from ToGiveASmile",
+      "slug": "easing-childrens-pain-david-rose-togiveasmile",
+      "youtube_id": "QGy2tW8OioE",
+      "post_id": "2921",
+      "listed": true
+    },
+    {
+      "code": "CP0013",
+      "title": "Saving our Future through Education with Shawn Scott from Schoolboard",
+      "slug": "saving-future-education-shawn-scott-schoolboard",
+      "youtube_id": "Auq-VKoimEE",
+      "post_id": "3151",
+      "listed": true
+    },
+    {
+      "code": "CP0014",
+      "title": "How to Disrupt Compassionately with Evo Terra",
+      "slug": "how-to-disrupt-compassionately-evo-terra-bigbounce",
+      "youtube_id": "qmXJBeGMBZo",
+      "post_id": "3451",
+      "listed": true
+    },
+    {
+      "code": "CP0015",
+      "title": "Find and Focus Your Compassion with JV Crum III from Conscious World and Conscious Millionaire",
+      "slug": "find-focus-compassion-jv-crum-iii-conscious-world-conscious-millionaire",
+      "youtube_id": null,
+      "listed": false,
+      "post_id": "3521",
+      "description": "J V shares with us how we can find and focus our compassion by consciously exploring our passion, abilities and our society."
+    },
+    {
+      "code": "CP0016",
+      "title": "Inspiring the World with Robert Neely from InspireMore",
+      "slug": "inspiring-world-robert-neely-inspiremore",
+      "youtube_id": "-2ZIty1fe5U",
+      "post_id": "3601",
+      "listed": true
+    },
+    {
+      "code": "CP0017",
+      "title": "Collaboration Saves the Day with Lucas Cioffi of QiqoChat",
+      "slug": "collaboration-saves-day-lucas-cioffi-qiqochat",
+      "youtube_id": "qLE-fShsol8",
+      "post_id": "3671",
+      "listed": true
+    },
+    {
+      "code": "CP0018",
+      "title": "Improv Builds Compassion with Gary Ware of Breakthrough Cocktail",
+      "slug": "improv-builds-compassion-gary-ware-breakthrough-cocktail",
+      "youtube_id": "c878gXywhME",
+      "post_id": "3751",
+      "listed": true
+    },
+    {
+      "code": "CP0019",
+      "title": "What is your Generosity Philosophy with Kim Trumbo",
+      "slug": "generosity-philosophy-kim-trumbo",
+      "youtube_id": null,
+      "listed": false,
+      "post_id": "3801",
+      "description": "Kim Trumbo is the host of the Generosity Philosophy podcast. It is her life mission to share stories of generosity to inspire people to get involved to help others!"
+    }
+  ]
+}
