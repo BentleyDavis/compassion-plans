@@ -1,5 +1,5 @@
 /* Modeled on the old Simone theme, without social widgets or signup forms.
-   Vertical rhythm is locked to the 20px graph-paper grid. */
+   Cards sit on the thick (every-5th) graph-paper lines: see the GRID LAYOUT notes. */
 
 * { box-sizing: border-box; }
 
@@ -10,13 +10,12 @@
   --grid-major: #9ebbd8;
   --grid-size: 20px;
   --grid-major-size: 100px;
-  --col-max: 780px;
-  --col-width: min(var(--col-max), round(down, 100vw, var(--grid-size)));
-  --thumb-height: 240px;
-  --space: var(--grid-size);
-  --space-2: calc(2 * var(--grid-size));
-  --space-3: calc(3 * var(--grid-size));
-  --space-4: calc(4 * var(--grid-size));
+  /* GRID LAYOUT: the column is a whole number of thick squares; the grid is
+     painted from the column's own content box so they cannot drift apart. */
+  --col-max: 800px;
+  --col-w: min(var(--col-max), round(down, calc(100% - 20px), var(--grid-major-size)));
+  --gutter-l: round(down, calc((100% - var(--col-w)) / 2), 1px);
+  --gutter-r: calc(100% - var(--col-w) - var(--gutter-l));
   --text: #404040;
   --heading: #000;
   --link: #002e7c;
@@ -48,7 +47,7 @@
     --link: #9ad8ff;
     --link-hover: #c8ecff;
     --card-bg: #0c4780;
-    --card-border: var(--grid-major);
+    --card-border: #84b0ca;
     --title-box-bg: rgba(8, 32, 64, 0.72);
     --title-box-border: rgba(210, 245, 255, 0.35);
     --brand: #e8f4ff;
@@ -70,8 +69,24 @@ html {
 }
 
 body {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  margin: 0;
+  background-color: var(--page-bg);
+  font-size: 1.8rem;
+  font-family: "PT Serif", serif;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* GRID LAYOUT: the header art and the page content each paint the graph paper
+   from their own content box (the column); tiles repeat outward in every
+   direction, so grid and column share one origin by construction. */
+.site-branding,
+.site-content {
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
   background-color: var(--page-bg);
   background-image:
     linear-gradient(var(--grid-major) 1px, transparent 1px),
@@ -83,13 +98,9 @@ body {
     var(--grid-major-size) var(--grid-major-size),
     var(--grid-size) var(--grid-size),
     var(--grid-size) var(--grid-size);
-  /* Origin sits on the left edge of the centered content column. */
-  background-position: calc(50% - (var(--col-width) / 2)) 0;
+  background-origin: content-box;
+  background-position: 0 0;
   background-repeat: repeat;
-  font-size: 2rem;
-  font-family: "PT Serif", serif;
-  line-height: var(--space-2);
-  color: var(--text);
 }
 
 a {
@@ -109,20 +120,14 @@ h1, h2, h3, h4 {
   word-break: break-word;
 }
 
-/* Shared column: a whole number of 20px squares, centered with the grid. */
-.site-main {
-  width: var(--col-width);
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .site-header {
   width: 100%;
 }
 
 .site-branding {
   position: relative;
-  padding: var(--space-3) 0;
+  padding-top: var(--grid-major-size);
+  padding-bottom: var(--grid-major-size);
   text-align: center;
   overflow: hidden;
 }
@@ -145,22 +150,22 @@ h1, h2, h3, h4 {
 .title-box {
   position: relative;
   z-index: 1;
-  width: min(620px, var(--col-width));
-  margin-left: auto;
-  margin-right: auto;
-  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 var(--grid-major-size);
+  padding: 4rem;
   background: var(--title-box-bg);
-  box-shadow: inset 0 0 0 1px var(--title-box-border);
 }
 
 .site-title {
   margin: 0;
-  padding: 0 0 var(--space);
+  padding-bottom: 1rem;
   font-family: "Lato", sans-serif;
   font-weight: 700;
-  font-size: 4rem;
+  font-size: 4.5rem;
   text-transform: uppercase;
-  line-height: var(--space-3);
+  line-height: normal;
 }
 
 .site-title a {
@@ -178,7 +183,6 @@ h1, h2, h3, h4 {
   font-family: "Lato", sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  line-height: var(--space-2);
   color: var(--brand);
 }
 
@@ -203,9 +207,9 @@ h1, h2, h3, h4 {
 
 .main-navigation a {
   display: block;
-  padding: var(--space) var(--space);
+  padding: 1.3em 1em;
   font-size: 1.4rem;
-  line-height: var(--space);
+  line-height: 1.3em;
   color: var(--nav-text);
   text-decoration: none;
 }
@@ -229,66 +233,94 @@ h1, h2, h3, h4 {
 }
 
 .site-content {
-  padding-bottom: 0;
-}
-
-.site-content.single {
-  background: transparent;
+  flex: 1 0 auto;
+  padding-top: var(--grid-major-size);
+  padding-bottom: var(--grid-major-size);
 }
 
 .site-main {
-  padding: var(--space-2) 0;
+  margin: 0;
+  padding: 0;
 }
 
-.intro-box,
-.index-box {
-  margin: 0 0 var(--space-2);
-  padding: var(--space-2);
+/* One card = image + text inside a single bordered box. The border is a
+   1px pseudo-element drawn on top, on the thick grid line, so it runs
+   unbroken around the image. It is pushed 1px out on the right/bottom so
+   those edges land on the next thick line (a line is drawn at the START of
+   each tile). */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--grid-major-size);
   background: var(--card-bg);
-  box-shadow: inset 0 0 0 1px var(--card-border);
 }
 
-.site-main > article {
-  margin: 0 0 var(--space-2);
+.site-main > .card:last-child {
+  margin-bottom: 0;
 }
 
-.site-main > article:last-child,
-.site-main > .intro-box:last-child,
-.site-main > .index-box:last-child {
+.card::after,
+.title-box::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px -1px 0;
+  z-index: 2;
+  border: 1px solid var(--card-border);
+  pointer-events: none;
+}
+
+.card-body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2em 4rem;
+}
+
+.card-body > * {
+  flex: 0 0 auto;
+}
+
+.card-body > :last-child,
+.entry-content > :last-child {
   margin-bottom: 0;
 }
 
 .front-index-thumbnail,
 .single-post-thumbnail {
   display: block;
-  height: var(--thumb-height);
+  flex: 0 0 auto;
   margin: 0;
-  overflow: hidden;
   background: var(--thumb-bg);
-  box-shadow: inset 1px 0 0 var(--card-border), inset -1px 0 0 var(--card-border), inset 0 1px 0 var(--card-border);
 }
 
 .front-index-thumbnail img,
 .single-post-thumbnail img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 25rem;
   object-fit: contain;
-  object-position: center;
+  object-position: center top;
   background: var(--thumb-bg);
 }
 
-.index-box.has-thumbnail {
-  margin-top: 0;
-  box-shadow: inset 1px 0 0 var(--card-border), inset -1px 0 0 var(--card-border), inset 0 -1px 0 var(--card-border);
+/* Heights round UP to the next thick line. Spare room is split above and
+   below the text (card-body is a centered flex column). */
+@supports (height: calc-size(auto, size)) {
+  .card,
+  .title-box {
+    height: calc-size(auto, round(up, size, var(--grid-major-size)));
+  }
 }
 
 .page-title,
 .entry-title {
-  margin: 0 0 var(--space);
+  margin: 0 0 2rem;
   font-weight: 900;
   font-size: 4rem;
-  line-height: var(--space-3);
+  line-height: 1.3em;
   color: var(--heading);
 }
 
@@ -304,22 +336,15 @@ h1, h2, h3, h4 {
 }
 
 .entry-meta {
-  margin: 0 0 var(--space);
+  margin: 0 0 1.5em;
   font-size: 1.6rem;
-  line-height: var(--space);
   color: var(--meta);
 }
 
-.intro-box p,
 .entry-content p {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 1.5em;
   font-size: 2rem;
-  line-height: var(--space-2);
-}
-
-.intro-box p:last-child,
-.entry-content > p:last-child {
-  margin-bottom: 0;
+  line-height: 1.6em;
 }
 
 .entry-content a {
@@ -333,29 +358,14 @@ h1, h2, h3, h4 {
 }
 
 .entry-content h2 {
-  margin: 0 0 var(--space);
+  margin: 0 0 1rem;
   font-size: 2.4rem;
-  line-height: var(--space-2);
-}
-
-.entry-content ul {
-  margin: 0 0 var(--space-2);
-  padding-left: var(--space-2);
-}
-
-.entry-content li {
-  margin: 0 0 var(--space);
-  font-size: 2rem;
-  line-height: var(--space-2);
-}
-
-.entry-content li:last-child {
-  margin-bottom: 0;
+  line-height: 1.3em;
 }
 
 .entry-content blockquote {
-  margin: 0 0 var(--space-2);
-  padding: 0 0 0 var(--space);
+  margin: 0 0 1.5em;
+  padding: 0 0 0 1.2em;
   border-left: 3px solid var(--card-border);
 }
 
@@ -364,33 +374,32 @@ h1, h2, h3, h4 {
 }
 
 .show-links {
-  margin: var(--space-2) 0 0;
-  padding-top: var(--space-2);
-  box-shadow: inset 0 1px 0 var(--card-border);
+  margin: 2em 0 0;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--card-border);
 }
 
 .show-links h2 {
-  margin: 0 0 var(--space);
+  margin: 0 0 1rem;
   font-family: "Lato", sans-serif;
   font-weight: 900;
   font-size: 2.4rem;
-  line-height: var(--space-2);
   color: var(--heading);
 }
 
 .show-links ul {
   margin: 0;
-  padding-left: var(--space-2);
-}
-
-.show-links li {
-  margin: 0 0 var(--space);
-  font-size: 2rem;
-  line-height: var(--space-2);
+  padding-left: 1.4em;
 }
 
 .show-links li:last-child {
   margin-bottom: 0;
+}
+
+.show-links li {
+  margin: 0 0 0.7em;
+  font-size: 2rem;
+  line-height: 1.5em;
 }
 
 .continue-reading {
@@ -398,7 +407,6 @@ h1, h2, h3, h4 {
   font-family: "Lato", sans-serif;
   font-weight: 700;
   font-size: 1.6rem;
-  line-height: var(--space);
   text-transform: uppercase;
 }
 
@@ -412,25 +420,23 @@ h1, h2, h3, h4 {
 }
 
 .audio-player {
-  margin: 0 0 var(--space-2);
-  padding: var(--space);
+  margin: 0 0 2em;
+  padding: 1.2rem 1.6rem 1rem;
+  border: 1px solid var(--card-border);
   background: var(--audio-bg);
-  box-shadow: inset 0 0 0 1px var(--card-border);
   font-family: "Lato", sans-serif;
 }
 
 .audio-player audio {
   display: block;
   width: 100%;
-  height: var(--space-3);
   accent-color: var(--link);
   color-scheme: light dark;
 }
 
 .audio-download {
-  margin: var(--space) 0 0;
-  font-size: 1.6rem;
-  line-height: var(--space);
+  margin: 0.8rem 0 0;
+  font-size: 1.5rem;
 }
 
 .audio-info {
@@ -438,38 +444,35 @@ h1, h2, h3, h4 {
 }
 
 .notice {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 1.5em;
   font-family: "Lato", sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  line-height: var(--space-2);
 }
 
 .post-navigation {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space) var(--space-2);
-  margin: var(--space-2) 0 0;
-  padding: 0;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0 4rem;
   font-family: "Lato", sans-serif;
   font-size: 1.6rem;
-  line-height: var(--space);
+}
+
+.card:has(+ .post-navigation) {
+  margin-bottom: 2em;
 }
 
 .site-footer {
   clear: both;
-  padding: var(--space-2);
+  padding: 2em 4rem;
   font-family: "Lato", sans-serif;
   font-size: 1.4rem;
-  line-height: var(--space);
   text-align: center;
   color: var(--footer-text);
   background: var(--footer-bg);
-  box-shadow: inset 0 1px 0 var(--card-border);
-}
-
-.site-footer p {
-  margin: 0;
+  border-top: 1px solid var(--card-border);
 }
 
 .site-footer a {
@@ -478,7 +481,8 @@ h1, h2, h3, h4 {
 
 @media screen and (max-width: 900px) {
   .site-branding {
-    padding: 0;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .header-art img {
@@ -486,16 +490,44 @@ h1, h2, h3, h4 {
   }
 
   .title-box {
-    width: var(--col-width);
-    padding: var(--space-2);
-    box-shadow: none;
+    margin: 0;
+    padding: 4rem;
+  }
+
+  .title-box::after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .page-title,
+  .entry-title {
+    font-size: 3.2rem;
+  }
+}
+
+/* Narrow phones: halve the paper (10px / 50px) so the column can still be a
+   whole number of thick squares without getting skinny. */
+@media screen and (max-width: 519px) {
+  :root {
+    --grid-size: 10px;
+    --grid-major-size: 50px;
   }
 }
 
 @media screen and (max-width: 399px) {
   .title-box,
-  .intro-box,
-  .index-box {
-    padding: var(--space-2) var(--space);
+  .card-body,
+  .post-navigation {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .site-title {
+    font-size: 3.2rem;
+  }
+
+  .site-description {
+    font-size: 1.6rem;
   }
 }
